@@ -20,7 +20,7 @@ Modelos 3D simplificados de todas as peças: [`hardware/cabeca-tubo/componentes.
 | **Botão TS-F007** | corpo ≈ 7 × 7 · altura total ≈ 6,6 · domo Ø ≈ 3,5 | 4 pernas dobradas → solda fio; prender por trás | Furo no painel **Ø 4,0** para o domo passar |
 | **XLR macho painel** | flange ≈ 34 × 20 × **2,3 ✓** · corpo **Ø 18,0 ✓** · flange + corpo **20,3 ✓** | 2 parafusos M3, ≈ 27 mm entre centros | Furo **Ø 19,0** + 2× Ø 3,2 · reservar **~35 mm** atrás do painel (corpo + solda + curva do cabo) |
 | **AMS1117-3.3** (módulo) | ≈ 22 × 11 × 1,6 (varia) | Fios / fita dupla-face | Não fotografado: medir |
-| **Fonte SMPS 5 V 10 A 50 W** | **110,8 ✓** (total, com borneira) × **80,0 ✓** × **35 ✓** · tampa ≈ 94 de comprimento | Furos na chapa da base, centro a **4,2 ✓** da borda | Peça maior, define o tamanho do case · ventilação + acesso à borneira |
+| **Fonte SMPS 5 V 10 A 50 W** | **110,8 ✓** (total, com borneira) × **80,0 ✓** × **35 ✓** · tampa ≈ 94 de comprimento | **Encaixe na base do case** (sem parafuso) | Peça maior, define o tamanho do case · ventilação + acesso à borneira |
 | **Entrada AC IEC C14 com fusível** | corpo que entra no painel **30,5 × 26,7 ✓** (26,7 no eixo das orelhas) · flange ≈ 49 com orelhas × **5,3 ✓** · profundidade total **21,6 ✓** | 2 parafusos M3, ≈ 40 mm entre centros | Recorte **31,1 × 27,3** · fusível **2 A** na gaveta |
 
 ---
@@ -156,12 +156,11 @@ Para o case: o corpo (Ø 18,0) passa por um furo **Ø 19,0** e a flange fica do 
 | Altura | **35 mm ✓** |
 | Tampa perfurada (comprimento) | ≈ 94 mm (proporção na foto) |
 | Borneira | 5 bornes na borda curta, ≈ 12 mm |
-| Furo de fixação na chapa da base | centro a **4,2 mm ✓** da borda; distância entre furos ainda falta |
 
 Para o case:
 - **Ventilação:** a tampa é toda furada. Deixe ≥ 5 mm de ar em volta da tampa e uma grade no case em cima ou dos lados da fonte.
 - **Borneira acessível** (L, N, ⏚, V−, V+) e o trimpot **V.ADJ** ao lado dela, com uns **25 mm livres** na frente para os fios dobrarem.
-- **Fixação:** pelas abas da chapa da base (parafusos que já vêm nela) em postes impressos com insert M3, ou um trilho que prende as abas.
+- **Fixação: só por encaixe, sem parafuso.** A base do case tem um berço com folga de **0,4 mm** (bolso de **111,2 × 80,4 mm**) e paredes de ~8 mm de altura em volta da chapa da base. Deixe uma abertura no berço do lado da borneira para os fios. A tampa do case encosta na fonte por cima (ou tem 2–3 nervuras que tocam a tampa perfurada) para ela não pular. Use `smps_berco()` do `.scad`.
 - Separe o lado da **rede (L/N)** da eletrônica de 5 V com uma paredinha impressa, se der.
 
 ## Entrada AC IEC C14 com porta-fusível
@@ -213,10 +212,9 @@ Envelope interno aproximado: **≈ 165 × 95 × 45 mm** (fonte de um lado, eletr
 Já medido com paquímetro: fonte (C × L × A), XLR (Ø do corpo, altura, espessura da flange) e entrada IEC (corpo que entra no painel, profundidade, espessura da flange).
 
 Falta:
-1. **Fonte:** distância entre os furos de fixação da chapa da base.
-2. **XLR:** distância entre os centros dos 2 furos dos parafusos (≈ 27 pela foto).
-3. **Entrada IEC:** distância entre os 2 furos (≈ 40).
-4. **Botão:** altura total, da base até o topo do domo.
-5. **MAX4466:** distância entre os 2 furos. **AMS1117:** C × L.
+1. **XLR:** distância entre os centros dos 2 furos dos parafusos (≈ 27 pela foto).
+2. **Entrada IEC:** distância entre os 2 furos (≈ 40).
+3. **Botão:** altura total, da base até o topo do domo.
+4. **MAX4466:** distância entre os 2 furos. **AMS1117:** C × L.
 
 Com esses números é só trocar as variáveis no topo de cada módulo em `componentes.scad`.

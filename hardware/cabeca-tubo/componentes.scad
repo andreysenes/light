@@ -111,11 +111,21 @@ smps_total_l = 110.8; smps_w = 80.0; smps_h = 35.0;
 smps_base_t = 1.5;                          // chapa da base
 smps_l = 94;                                // tampa perfurada (≈)
 smps_term_l = 12; smps_term_h = 18;         // borneira de 5 bornes na borda curta
-smps_hole_edge = 4.2;                       // furo de fixação até a borda (paquímetro)
 module smps_5v10a() {
     color("silver") cube([smps_total_l, smps_w, smps_base_t]);
     color("lightgray") translate([0, 0, smps_base_t]) cube([smps_l, smps_w, smps_h - smps_base_t]);
     color("black") translate([smps_l, 8, smps_base_t]) cube([smps_term_l, smps_w - 16, smps_term_h]);
+}
+
+// Berço de encaixe da fonte na base do case (sem parafuso).
+// Gera o anel de paredes; some na base com union(). Abertura no lado da borneira.
+module smps_berco(folga = 0.4, parede = 2.4, altura = 8, abertura_borneira = 50) {
+    L = smps_total_l + folga; W = smps_w + folga;
+    difference() {
+        translate([-folga/2 - parede, -folga/2 - parede, 0]) cube([L + 2*parede, W + 2*parede, altura]);
+        translate([-folga/2, -folga/2, -1]) cube([L, W, altura + 2]);
+        translate([smps_total_l - 1, (smps_w - abertura_borneira)/2, -1]) cube([parede + 5, abertura_borneira, altura + 2]);
+    }
 }
 
 // ---------------- Entrada AC IEC C14 com porta-fusível (painel, 2 parafusos) ----------------
