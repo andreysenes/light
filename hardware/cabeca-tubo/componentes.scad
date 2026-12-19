@@ -119,11 +119,11 @@ module smps_5v10a() {
 }
 
 // ---------------- Entrada AC IEC C14 com porta-fusível (painel, 2 parafusos) ----------------
-// Paquímetro: flange 30,5 de largura (transversal às orelhas) e 5,3 de espessura;
-// 26,7 no eixo das orelhas; profundidade total 21,6. A largura do corpo atrás da flange
-// (≈ 28) e a distância dos furos (≈ 40) ainda são da foto: MEDIR.
-iec_fl_l = 49; iec_fl_w = 30.5; iec_fl_t = 5.3;  // flange: x = eixo das orelhas (≈49)
-iec_body_l = 26.7; iec_body_w = 28; iec_body_h = 21.6 - 5.3;  // corpo atrás do painel
+// Paquímetro: o corpo que entra no painel mede 30,5 × 26,7 (26,7 no eixo das orelhas),
+// profundidade total 21,6, flange 5,3 de espessura. Flange (≈ 49 com orelhas × ≈ 33)
+// e distância dos furos (≈ 40) ainda são da foto: MEDIR.
+iec_fl_l = 49; iec_fl_w = 33; iec_fl_t = 5.3;     // flange: x = eixo das orelhas
+iec_body_l = 26.7; iec_body_w = 30.5; iec_body_h = 21.6 - 5.3;  // corpo atrás do painel
 iec_hole_dist = 40; iec_hole_d = 3.2;
 // z=0 = face frontal da flange
 module iec_c14_fusivel() {

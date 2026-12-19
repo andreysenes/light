@@ -21,7 +21,7 @@ Modelos 3D simplificados de todas as peças: [`hardware/cabeca-tubo/componentes.
 | **XLR macho painel** | flange ≈ 34 × 20 × **2,3 ✓** · corpo **Ø 18,0 ✓** · flange + corpo **20,3 ✓** | 2 parafusos M3, ≈ 27 mm entre centros | Furo **Ø 19,0** + 2× Ø 3,2 · reservar **~35 mm** atrás do painel (corpo + solda + curva do cabo) |
 | **AMS1117-3.3** (módulo) | ≈ 22 × 11 × 1,6 (varia) | Fios / fita dupla-face | Não fotografado: medir |
 | **Fonte SMPS 5 V 10 A 50 W** | **110,8 ✓** (total, com borneira) × **80,0 ✓** × **35 ✓** · tampa ≈ 94 de comprimento | Furos na chapa da base, centro a **4,2 ✓** da borda | Peça maior, define o tamanho do case · ventilação + acesso à borneira |
-| **Entrada AC IEC C14 com fusível** | flange **30,5 ✓** de largura × ≈ 49 com orelhas × **5,3 ✓** · **26,7 ✓** no eixo das orelhas · profundidade total **21,6 ✓** | 2 parafusos M3, ≈ 40 mm entre centros | Recorte ≈ 27,3 × 28,6 (confirmar largura do corpo) · fusível **2 A** na gaveta |
+| **Entrada AC IEC C14 com fusível** | corpo que entra no painel **30,5 × 26,7 ✓** (26,7 no eixo das orelhas) · flange ≈ 49 com orelhas × **5,3 ✓** · profundidade total **21,6 ✓** | 2 parafusos M3, ≈ 40 mm entre centros | Recorte **31,1 × 27,3** · fusível **2 A** na gaveta |
 
 ---
 
@@ -174,9 +174,9 @@ Para o case:
 | N | N da fonte (fio azul) |
 | ⏚ (pino do meio) | ⏚ / FG da fonte (verde/amarelo) |
 
-Medidas do paquímetro: a flange tem **30,5 mm** de largura e **5,3 mm** de espessura; no eixo das orelhas deu **26,7 mm**; a profundidade total (frente da flange até o fundo do corpo) é **21,6 mm**, então o corpo atrás da flange tem ~16 mm, mais os terminais.
+Medidas do paquímetro: o corpo que entra no painel mede **30,5 × 26,7 mm** (26,7 no sentido das orelhas); a flange tem **5,3 mm** de espessura; a profundidade total (frente da flange até o fundo do corpo) é **21,6 mm**, então o corpo atrás da flange tem ~16 mm, mais os terminais.
 
-Para o case: recorte retangular ≈ **27,3 × 28,6 mm** (corpo + 0,6 mm de folga) + 2 furos M3 a ≈ 40 mm, com a gaveta do fusível para **cima** (ou de lado, para dar para tirar). Use `iec_recorte()`. Painel de **3 mm** no lado da rede. O corpo + terminais precisam de **≈ 35 mm** livres atrás do painel (termorretrátil em todos).
+Para o case: recorte retangular **31,1 × 27,3 mm** (corpo + 0,6 mm de folga, o 27,3 no sentido das orelhas) + 2 furos M3 a ≈ 40 mm, com a gaveta do fusível para **cima** (ou de lado, para dar para tirar). Use `iec_recorte()`. Painel de **3 mm** no lado da rede. O corpo + terminais precisam de **≈ 35 mm** livres atrás do painel (termorretrátil em todos).
 
 ## AMS1117-3.3 (falta medida)
 
@@ -210,12 +210,12 @@ Envelope interno aproximado: **≈ 165 × 95 × 45 mm** (fonte de um lado, eletr
 
 ## O que ainda falta medir
 
-Já medido com paquímetro: fonte (C × L × A), XLR (Ø do corpo, altura, espessura da flange) e entrada IEC (largura da flange, eixo das orelhas, profundidade, espessura da flange).
+Já medido com paquímetro: fonte (C × L × A), XLR (Ø do corpo, altura, espessura da flange) e entrada IEC (corpo que entra no painel, profundidade, espessura da flange).
 
 Falta:
 1. **Fonte:** distância entre os furos de fixação da chapa da base.
 2. **XLR:** distância entre os centros dos 2 furos dos parafusos (≈ 27 pela foto).
-3. **Entrada IEC:** distância entre os 2 furos (≈ 40) e a largura do corpo **atrás** da flange (a parte que entra no painel).
+3. **Entrada IEC:** distância entre os 2 furos (≈ 40).
 4. **Botão:** altura total, da base até o topo do domo.
 5. **MAX4466:** distância entre os 2 furos. **AMS1117:** C × L.
 
