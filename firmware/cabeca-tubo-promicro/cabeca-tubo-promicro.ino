@@ -21,7 +21,7 @@
 // Configuração
 // ============================================================================
 
-#define LED_PIN       5          // DATA → 470Ω → XLR pino 3
+#define LED_PIN       5          // DATA → XLR pino 3
 #define NUM_LEDS      200        // 4 m × 50 LED/m
 #define LED_TYPE      WS2812B    // tubo D15 antigo: WS2811
 #define COLOR_ORDER   GRB        // se vermelho/verde trocados: RGB

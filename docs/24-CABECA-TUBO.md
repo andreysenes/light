@@ -5,17 +5,19 @@ Cabeça simples que **sozinha** controla o tubo WS2812B de **4 m (200 LEDs)**: r
 | Peça | Função |
 |------|--------|
 | **Pro Micro 5 V** (ATmega32U4) | Cérebro: gera os padrões, lê microfone e botão, manda DATA ao tubo |
-| **ESP-01** (ESP8266) | Wi-Fi + página web de controle → comandos pela UART |
+| **ESP-01S** (ESP8266) | Wi-Fi + página web de controle → comandos pela UART |
+| **Adaptador ESP-01 5 V** (módulo pronto) | Dá 3,3 V ao ESP-01 e converte o nível do RX/TX. Substitui regulador, divisor e pull-ups soltos |
 | **MAX4466** (microfone com amplificador) | Nível de som e detecção de batida |
 | **TS-F007** (botão tátil) | Clique = próximo padrão · segurar = liga/desliga |
 | **XLR 3 pinos macho** (painel) | 1 = GND · 2 = +5 V · 3 = DATA |
 | **Tubo WS2812B** 5 V, 50 LED/m, 4 m | 200 pixels |
-| **AMS1117-3.3** (módulo) | 3,3 V para ESP-01 e microfone |
 | **Fonte SMPS 5 V 10 A 50 W** (100–240 V) | Energia de tudo, incluindo o tubo pelo XLR |
 
 > **Microfone:** **MAX4466** (saída analógica, confirmado). Um MAX9814 também serviria, ligado do mesmo jeito.
 >
 > **Tipo de LED:** **WS2812B** (confirmado). Se as cores saírem trocadas (vermelho no lugar de verde), mude `COLOR_ORDER` para `RGB`.
+
+> **Sem componentes soltos:** esta versão não usa AMS1117, resistores nem capacitores avulsos. O ESP-01 continua precisando de **3,3 V** (5 V queima o chip, o limite é 3,6 V), e quem resolve isso é o **adaptador ESP-01 5 V**, uma plaquinha pronta onde o ESP-01 encaixa. Ela já tem regulador, capacitores e conversor de nível dentro. Veja [o que muda sem os passivos](#sem-resistores-e-capacitores-o-que-se-arrisca).
 
 Firmware:
 - [firmware/cabeca-tubo-promicro/](../firmware/cabeca-tubo-promicro/)
@@ -32,16 +34,14 @@ Case 3D (STL para imprimir): [26-CASE-CABECA-TUBO.md](26-CASE-CABECA-TUBO.md)
                          ┌──────────────────────── CABEÇA ─────────────────────────┐
  SMPS 5V 10A V+ ─────┬──┼──► VCC Pro Micro                                         │
  (ou USB do Pro Micro)│  │                                                         │
-                      ├──┼──► AMS1117-3.3 ──┬──► VCC + EN (CH_PD) ESP-01            │
-                      │  │                  └──► VCC MAX4466                        │
-                      ├──┼──► [1000 µF] ── GND                                      │
+                      ├──┼──► VCC adaptador ESP-01 (5 V) ── ESP-01S encaixado        │
+                      ├──┼──► VCC MAX4466                                          │
                       └──┼──────────────────────────────────────► XLR pino 2 (+5 V) │
                          │                                                         │
                          │  Pro Micro                                              │
-                         │   D5 ──[470 Ω]───────────────────────► XLR pino 3 (DATA)│
-                         │   TX (D1) ──[1 kΩ]──┬──► RX ESP-01                      │
-                         │                     └─[2 kΩ]── GND   (divisor 5→3,3 V)  │
-                         │   RX (D0) ◄────────────── TX ESP-01                     │
+                         │   D5 ────────────────────────────────► XLR pino 3 (DATA)│
+                         │   TX (D1) ─────────────► RX adaptador                   │
+                         │   RX (D0) ◄───────────── TX adaptador                   │
                          │   A0 ◄─────────────────── OUT MAX4466                   │
                          │   D7 ──── botão ──── GND                                │
                          │                                                         │
@@ -52,46 +52,61 @@ Case 3D (STL para imprimir): [26-CASE-CABECA-TUBO.md](26-CASE-CABECA-TUBO.md)
                                               Tubo WS2812B 4 m (DIN)
 ```
 
+Só fios: nenhum resistor, capacitor ou regulador avulso.
+
 ## Pinagem
 
 | Pro Micro | Liga em | Observação |
 |-----------|---------|------------|
 | **VCC** | +5 V | Com fonte externa: entrar aqui, **não** no RAW |
-| **GND** | GND comum | Fonte, ESP, mic, XLR pino 1 |
-| **D5** | XLR pino 3 via **470 Ω** | DATA do tubo |
-| **D1 / TX** | ESP-01 **RX** via divisor **1 kΩ / 2 kΩ** | ESP-01 não aceita 5 V no RX |
-| **D0 / RX** | ESP-01 **TX** | Direto (3,3 V é lido como nível alto) |
+| **GND** | GND comum | Fonte, adaptador, mic, XLR pino 1 |
+| **D5** | XLR pino 3 | DATA do tubo, fio direto |
+| **D1 / TX** | **RX** do adaptador ESP-01 | O adaptador baixa para 3,3 V |
+| **D0 / RX** | **TX** do adaptador ESP-01 | |
 | **A0** | MAX4466 **OUT** | |
-| **D7** | Botão (outro lado no GND) | Pull-up interno; sem resistor |
+| **D7** | Botão (outro lado no GND) | Pull-up interno |
 
-### ESP-01
+### ESP-01S no adaptador 5 V
 
-| Pino ESP-01 | Liga em |
-|-------------|---------|
-| **VCC** | 3,3 V (AMS1117) — **nunca 5 V** |
-| **EN / CH_PD** | 3,3 V |
-| **RST** | 3,3 V via 10 kΩ |
-| **GPIO0** | 3,3 V via 10 kΩ (GND só para gravar) |
-| **GPIO2** | 3,3 V via 10 kΩ |
-| **TX** | Pro Micro RX (D0) |
-| **RX** | Meio do divisor (1 kΩ do TX do Pro Micro, 2 kΩ ao GND) |
+O adaptador ("ESP-01 adapter 5V", com regulador e conversor de nível) tem uma barra de 4 pinos de um lado e o soquete 2×4 do outro. O ESP-01S só encaixa no soquete.
+
+| Pino do adaptador | Liga em |
+|-------------------|---------|
+| **VCC** | +5 V |
 | **GND** | GND |
+| **TX** (TXD) | Pro Micro RX (D0) |
+| **RX** (RXD) | Pro Micro TX (D1) |
 
-Coloque **100 µF** entre 3,3 V e GND perto do ESP-01: ele puxa picos de ~300 mA ao transmitir.
+Prefira o **ESP-01S** (não o ESP-01 antigo): ele já tem os pull-ups internos de RST, GPIO0 e GPIO2, e o adaptador mantém o EN ligado. Assim nenhum resistor de 10 kΩ é necessário.
+
+Se o TX/RX não conversar (página sem estado), troque os dois fios de lugar. Alguns adaptadores marcam os pinos pelo lado do ESP, outros pelo lado do Arduino.
 
 ### Microfone MAX4466
 
 | Pino | Liga em |
 |------|---------|
-| VCC | **3,3 V** (mais limpo que o 5 V dos LEDs) |
+| VCC | **5 V** (aceita 2,4–5,5 V) |
 | GND | GND |
 | OUT | A0 |
 
-O trimpot atrás da placa é o ganho. Comece no meio; se o VU ficar sempre cheio, gire para menos. O resto o firmware ajusta sozinho (ganho automático) e pela **Sensibilidade** na página.
+O trimpot atrás da placa é o ganho. Comece no meio; se o VU ficar sempre cheio, gire para menos. O resto o firmware ajusta sozinho (ganho automático e piso de ruído) e pela **Sensibilidade** na página. No 5 V ele capta um pouco do ruído dos LEDs; o piso de ruído automático do firmware compensa. Passe o fio do mic longe do fio de 5 V do tubo.
 
 ### Botão TS-F007
 
 Um terminal no **D7**, o outro no **GND**. Em botão de 4 pernas, use duas pernas **diagonais**.
+
+### Sem resistores e capacitores: o que se arrisca
+
+| Peça tirada | Para que servia | O que pode acontecer sem ela | Como reduzir o risco |
+|-------------|-----------------|------------------------------|----------------------|
+| **AMS1117** | Dar 3,3 V ao ESP-01 | Sem nada no lugar, o ESP-01 queima no 5 V | **Adaptador ESP-01 5 V** (já tem regulador). Não ligue o ESP-01 direto no 5 V |
+| **Divisor 1 k / 2 k** | Baixar o TX de 5 V do Pro Micro para 3,3 V no RX do ESP | O RX ficaria acima do limite do chip | O conversor de nível do adaptador faz isso |
+| **10 kΩ (RST, GPIO0, GPIO2)** | Fazer o ESP-01 iniciar normalmente | Com ESP-01 antigo, pode não ligar ou ficar reiniciando | Usar **ESP-01S** |
+| **100 µF no ESP** | Segurar os picos de ~300 mA do Wi-Fi | Reinícios do ESP | O adaptador já tem capacitores |
+| **470 Ω no DATA** | Amortecer reflexos e picos no fio de dados longo (cabo XLR) | Normalmente funciona. Em cabo longo pode dar piscadas no começo do tubo e, com o tempo, o **primeiro LED pode queimar** (aí o resto do tubo para de receber dados) | Cabo XLR curto (até ~2 m). Se o primeiro LED morrer, cortar esse LED fora e emendar |
+| **1000 µF no 5 V** | Absorver o pico ao ligar e ao plugar o tubo | Pico de tensão ao ligar/plugar pode queimar o **primeiro LED** | A fonte SMPS já tem capacitores grandes na saída. **Plugue o XLR antes de ligar a fonte e nunca conecte/desconecte o tubo ligado** |
+
+Resumo: o adaptador cobre tudo que é obrigatório (3,3 V e nível do RX). O que sobra de risco é o **primeiro LED do tubo**, que fica mais exposto sem o resistor e o capacitor. Se um dia quiser proteger, são as duas peças que mais valem a pena voltar.
 
 ## Alimentação (importante)
 
@@ -109,8 +124,7 @@ O firmware limita a corrente com `MAX_MILLIAMPS` (o FastLED reduz o brilho autom
                                                               ⏚  ┘   (borneira)
                                                                      │
                                          V+ ──┬── VCC Pro Micro      │
-                                              ├── AMS1117-3.3 → ESP-01, MAX4466
-                                              ├── [1000 µF]
+                                              ├── VCC adaptador ESP-01, MAX4466
                                               └── XLR pino 2 ──► tubo
                                          V− ──┴── GND comum → XLR pino 1 + shell
 ```
@@ -152,7 +166,7 @@ Mesma pinagem do resto do projeto ([16-XLR-CONECTORES.md](16-XLR-CONECTORES.md))
 |------|-------|
 | 1 | GND (shell também) |
 | 2 | +5 V |
-| 3 | DATA (D5 → 470 Ω) |
+| 3 | DATA (D5, fio direto) |
 
 Etiquete o cabo `5V PIXEL — NÃO É ÁUDIO` e nunca ligue em mesa com phantom power.
 
@@ -169,7 +183,7 @@ Etiquete o cabo `5V PIXEL — NÃO É ÁUDIO` e nunca ligue em mesa com phantom 
 2. Arduino IDE → URL de placas adicionais: `https://arduino.esp8266.com/stable/package_esp8266com_index.json` → instalar **esp8266**.
 3. Placa **Generic ESP8266 Module**, Flash Size **1MB (FS: none)**.
 4. Opcional: preencher `DEFAULT_SSID` / `DEFAULT_PASS`. Pode deixar vazio e configurar pela página.
-5. Upload, depois soldar/encaixar o ESP-01 na cabeça.
+5. Upload, depois tirar o ESP-01S do gravador e encaixar no **adaptador 5 V** da cabeça. (O adaptador 5 V da cabeça não grava: ele só tem VCC, GND, TX e RX.)
 
 ## Usar
 
@@ -232,16 +246,12 @@ Respostas do Pro Micro:
 | Qtd | Item |
 |-----|------|
 | 1 | Pro Micro 5 V / 16 MHz |
-| 1 | ESP-01 (ou ESP-01S) + adaptador USB para gravar |
-| 1 | Módulo AMS1117-3.3 |
+| 1 | **ESP-01S** + gravador USB para ESP-01 (para o upload) |
+| 1 | **Adaptador ESP-01 5 V** com regulador e conversor de nível (fica na cabeça) |
 | 1 | MAX4466 (ou MAX9814) |
 | 1 | Botão TS-F007 |
 | 1 | XLR 3 pinos macho de painel |
 | 1 | **Fonte SMPS 100–240 V → 5 V 10 A 50 W** (já tem) |
 | 1 | Porta-fusível + fusível **2 A** retardo (lado da rede) |
 | 1 | Cabo de força com terra (ou conector C14 de painel) + interruptor opcional |
-| 1 | 470 Ω (DATA) |
-| 1 | 1 kΩ + 1 2 kΩ (divisor RX do ESP) |
-| 3 | 10 kΩ (RST, GPIO0, GPIO2 do ESP — o ESP-01S já tem) |
-| 1 | 1000 µF 10 V+ (barramento 5 V) |
-| 1 | 100 µF (3,3 V do ESP) |
+| — | Fios AWG 22 (sinais) e AWG 18 (5 V/GND). Nenhum resistor ou capacitor avulso |

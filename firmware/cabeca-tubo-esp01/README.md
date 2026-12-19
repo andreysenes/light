@@ -7,7 +7,7 @@ Wi-Fi + página web que controla o tubo. Repassa os comandos ao Pro Micro pela U
 | Placa na IDE | Generic ESP8266 Module, Flash 1MB (FS: none) |
 | Pacote de placas | `https://arduino.esp8266.com/stable/package_esp8266com_index.json` |
 | Bibliotecas | Só as do pacote esp8266 |
-| Alimentação | **3,3 V** (AMS1117), nunca 5 V |
+| Alimentação | Encaixado no **adaptador ESP-01 5 V** (o ESP-01 sozinho é 3,3 V: nunca ligar direto no 5 V) |
 
 ## Primeiro uso
 
