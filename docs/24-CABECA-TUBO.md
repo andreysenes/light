@@ -15,7 +15,7 @@ Cabeça simples que **sozinha** controla o tubo WS2812B de **4 m (200 LEDs)**: r
 
 > **Microfone:** **MAX4466** (saída analógica, confirmado). Um MAX9814 também serviria, ligado do mesmo jeito.
 >
-> **Tipo de LED:** docs antigas citam o tubo D15 como **WS2811**. Se for esse, troque `LED_TYPE` para `WS2811` e teste `COLOR_ORDER`.
+> **Tipo de LED:** **WS2812B** (confirmado). Se as cores saírem trocadas (vermelho no lugar de verde), mude `COLOR_ORDER` para `RGB`.
 
 Firmware:
 - [firmware/cabeca-tubo-promicro/](../firmware/cabeca-tubo-promicro/)
