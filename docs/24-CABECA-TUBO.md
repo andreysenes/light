@@ -8,7 +8,7 @@ Cabeça simples que **sozinha** controla o tubo WS2812B de **4 m (200 LEDs)**: r
 | **ESP-01** (ESP8266) | Wi-Fi + página web de controle → comandos pela UART |
 | **MAX4466** (microfone com amplificador) | Nível de som e detecção de batida |
 | **TS-F007** (botão tátil) | Clique = próximo padrão · segurar = liga/desliga |
-| **XLR 3 pinos fêmea** (painel) | 1 = GND · 2 = +5 V · 3 = DATA |
+| **XLR 3 pinos macho** (painel) | 1 = GND · 2 = +5 V · 3 = DATA |
 | **Tubo WS2812B** 5 V, 50 LED/m, 4 m | 200 pixels |
 | **AMS1117-3.3** (módulo) | 3,3 V para ESP-01 e microfone |
 | **Fonte SMPS 5 V 10 A 50 W** (100–240 V) | Energia de tudo, incluindo o tubo pelo XLR |
@@ -20,6 +20,9 @@ Cabeça simples que **sozinha** controla o tubo WS2812B de **4 m (200 LEDs)**: r
 Firmware:
 - [firmware/cabeca-tubo-promicro/](../firmware/cabeca-tubo-promicro/)
 - [firmware/cabeca-tubo-esp01/](../firmware/cabeca-tubo-esp01/)
+
+Pinagem física e medidas para o case 3D: [25-CABECA-TUBO-PINAGEM-CASE.md](25-CABECA-TUBO-PINAGEM-CASE.md)
+Case 3D (STL para imprimir): [26-CASE-CABECA-TUBO.md](26-CASE-CABECA-TUBO.md)
 
 ---
 
@@ -233,7 +236,7 @@ Respostas do Pro Micro:
 | 1 | Módulo AMS1117-3.3 |
 | 1 | MAX4466 (ou MAX9814) |
 | 1 | Botão TS-F007 |
-| 1 | XLR 3 pinos fêmea de painel |
+| 1 | XLR 3 pinos macho de painel |
 | 1 | **Fonte SMPS 100–240 V → 5 V 10 A 50 W** (já tem) |
 | 1 | Porta-fusível + fusível **2 A** retardo (lado da rede) |
 | 1 | Cabo de força com terra (ou conector C14 de painel) + interruptor opcional |
