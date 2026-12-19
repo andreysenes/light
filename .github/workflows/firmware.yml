@@ -1,0 +1,36 @@
+name: Firmware
+
+on:
+  push:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sketch: firmware/cabeca-tubo-promicro
+            fqbn: arduino:avr:leonardo
+            core: arduino:avr
+            libs: FastLED
+          - sketch: firmware/cabeca-tubo-esp01
+            fqbn: esp8266:esp8266:generic:eesz=1M
+            core: esp8266:esp8266
+            libs: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Instalar core e bibliotecas
+        run: |
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls https://arduino.esp8266.com/stable/package_esp8266com_index.json
+          arduino-cli core update-index
+          arduino-cli core install ${{ matrix.core }}
+          if [ -n "${{ matrix.libs }}" ]; then arduino-cli lib install ${{ matrix.libs }}; fi
+      - name: Compilar
+        run: arduino-cli compile --fqbn ${{ matrix.fqbn }} --warnings default ${{ matrix.sketch }}
