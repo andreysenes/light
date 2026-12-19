@@ -80,8 +80,8 @@ module btn_tsf007() {
 }
 
 // ---------------- XLR 3 pinos MACHO de painel (flange retangular) ----------------
-xlr_fl_l = 34.0; xlr_fl_w = 20.0; xlr_fl_t = 1.5;   // flange (MEDIR)
-xlr_body_d = 19.5; xlr_body_h = 19.5;               // corpo atrás do painel (MEDIR)
+xlr_fl_l = 34.0; xlr_fl_w = 20.0; xlr_fl_t = 2.3;   // flange (C×L da foto; espessura medida com paquímetro)
+xlr_body_d = 18.0; xlr_body_h = 18.0;               // corpo atrás do painel (paquímetro: Ø 18,0; flange+corpo 20,3)
 xlr_term_h = 6.0;                                   // terminais de solda + fio
 xlr_hole_dist = 27.0; xlr_hole_d = 3.2;             // furos de fixação (MEDIR)
 
@@ -105,21 +105,25 @@ module xlr_recorte(esp = 3) {
 }
 
 // ---------------- Fonte SMPS 5 V 10 A 50 W ----------------
-// Medida das fotos do Andrey (±2 mm, MEDIR com paquímetro):
-// tampa perfurada ≈ 98 × 86 × 33; chapa da base com abas e borneira ≈ 118 de comprimento.
-smps_l = 98; smps_w = 86; smps_h = 33;     // tampa perfurada
-smps_base_l = 118; smps_base_t = 1.5;      // chapa da base (passa por baixo da borneira)
-smps_term_l = 10; smps_term_h = 18;        // borneira de 5 bornes na borda curta
+// Paquímetro (Andrey, dez/2026): comprimento total 110,8 · largura 80,0 · altura 35.
+// Tampa ≈ 94 de comprimento (proporção na foto); o resto é borneira + aba da chapa.
+smps_total_l = 110.8; smps_w = 80.0; smps_h = 35.0;
+smps_base_t = 1.5;                          // chapa da base
+smps_l = 94;                                // tampa perfurada (≈)
+smps_term_l = 12; smps_term_h = 18;         // borneira de 5 bornes na borda curta
+smps_hole_edge = 4.2;                       // furo de fixação até a borda (paquímetro)
 module smps_5v10a() {
-    color("silver") translate([-6, 0, 0]) cube([smps_base_l, smps_w, smps_base_t]);
-    color("lightgray") translate([0, 0, smps_base_t]) cube([smps_l, smps_w, smps_h]);
+    color("silver") cube([smps_total_l, smps_w, smps_base_t]);
+    color("lightgray") translate([0, 0, smps_base_t]) cube([smps_l, smps_w, smps_h - smps_base_t]);
     color("black") translate([smps_l, 8, smps_base_t]) cube([smps_term_l, smps_w - 16, smps_term_h]);
 }
 
 // ---------------- Entrada AC IEC C14 com porta-fusível (painel, 2 parafusos) ----------------
-// Medidas típicas desse modelo; MEDIR o seu.
-iec_fl_l = 49; iec_fl_w = 38; iec_fl_t = 3;     // flange com as orelhas (MEDIR)
-iec_body_l = 30; iec_body_w = 34; iec_body_h = 25;  // (MEDIR) corpo atrás do painel (inclui gaveta do fusível)
+// Paquímetro: flange 30,5 de largura (transversal às orelhas) e 5,3 de espessura;
+// 26,7 no eixo das orelhas; profundidade total 21,6. A largura do corpo atrás da flange
+// (≈ 28) e a distância dos furos (≈ 40) ainda são da foto: MEDIR.
+iec_fl_l = 49; iec_fl_w = 30.5; iec_fl_t = 5.3;  // flange: x = eixo das orelhas (≈49)
+iec_body_l = 26.7; iec_body_w = 28; iec_body_h = 21.6 - 5.3;  // corpo atrás do painel
 iec_hole_dist = 40; iec_hole_d = 3.2;
 // z=0 = face frontal da flange
 module iec_c14_fusivel() {

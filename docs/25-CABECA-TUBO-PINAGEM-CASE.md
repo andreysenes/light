@@ -6,7 +6,7 @@ Modelos 3D simplificados de todas as peças: [`hardware/cabeca-tubo/componentes.
 
 ![Peças](../hardware/cabeca-tubo/vitrine.png)
 
-> **Precisão:** as medidas marcadas com **≈** foram tiradas das fotos com régua (erro de ~1 mm). As outras são de padrão do módulo e conferem com as fotos. Antes de imprimir a versão final, confira as **≈** com paquímetro (lista no fim).
+> **Precisão:** medidas em **negrito com ✓** foram lidas do paquímetro (fotos de dez/2026). As marcadas com **≈** vieram de foto com régua (erro de ~1 a 2 mm). As outras são de padrão do módulo e conferem com as fotos. O que ainda falta medir está no fim.
 
 ---
 
@@ -18,10 +18,10 @@ Modelos 3D simplificados de todas as peças: [`hardware/cabeca-tubo/componentes.
 | **ESP-01** | 24,8 × 14,3 × 1 (PCB) · header 2×4 por baixo (~8,5 mm) | Encaixe no header (soquete 2×4 fêmea) | Antena (lado sem pinos) **longe da fonte metálica** |
 | **MAX4466** (GY roxo) | ≈ 20 × 13,5 × 1,6 · cápsula Ø 9,7 × 6,7 | 2 furos Ø ≈ 2,1 (M2), ≈ 9 mm entre centros | Cápsula encostada num furo/grade no painel |
 | **Botão TS-F007** | corpo ≈ 7 × 7 · altura total ≈ 6,6 · domo Ø ≈ 3,5 | 4 pernas dobradas → solda fio; prender por trás | Furo no painel **Ø 4,0** para o domo passar |
-| **XLR macho painel** | flange ≈ 34 × 20 × 1,5 · corpo Ø ≈ 19,5 × 19,5 atrás | 2 parafusos M3, ≈ 27 mm entre centros | Furo **Ø 20,5** + 2× Ø 3,2 · reservar **~35 mm** atrás do painel (corpo + solda + curva do cabo) |
+| **XLR macho painel** | flange ≈ 34 × 20 × **2,3 ✓** · corpo **Ø 18,0 ✓** · flange + corpo **20,3 ✓** | 2 parafusos M3, ≈ 27 mm entre centros | Furo **Ø 19,0** + 2× Ø 3,2 · reservar **~35 mm** atrás do painel (corpo + solda + curva do cabo) |
 | **AMS1117-3.3** (módulo) | ≈ 22 × 11 × 1,6 (varia) | Fios / fita dupla-face | Não fotografado: medir |
-| **Fonte SMPS 5 V 10 A 50 W** | tampa ≈ 98 × 86 × 33 · **≈ 118** de comprimento com borneira e abas | Abas da chapa da base com parafuso | Peça maior, define o tamanho do case · ventilação + acesso à borneira |
-| **Entrada AC IEC C14 com fusível** | flange ≈ 49 × 38 · corpo ≈ 30 × 34 × 25 atrás | 2 parafusos M3, ≈ 40 mm entre centros | Recorte retangular ≈ 30,6 × 34,6 · fusível **2 A** na gaveta |
+| **Fonte SMPS 5 V 10 A 50 W** | **110,8 ✓** (total, com borneira) × **80,0 ✓** × **35 ✓** · tampa ≈ 94 de comprimento | Furos na chapa da base, centro a **4,2 ✓** da borda | Peça maior, define o tamanho do case · ventilação + acesso à borneira |
+| **Entrada AC IEC C14 com fusível** | flange **30,5 ✓** de largura × ≈ 49 com orelhas × **5,3 ✓** · **26,7 ✓** no eixo das orelhas · profundidade total **21,6 ✓** | 2 parafusos M3, ≈ 40 mm entre centros | Recorte ≈ 27,3 × 28,6 (confirmar largura do corpo) · fusível **2 A** na gaveta |
 
 ---
 
@@ -145,17 +145,18 @@ Vista de frente (pinos), trava em cima:
 
 Os números estão **moldados no plástico azul** atrás, ao lado de cada terminal.
 
-Para o case: o corpo passa por um furo **Ø 20,5** e a flange fica do lado de **fora** do painel, presa por 2 M3 (porca ou insert térmico do lado de dentro). Espessura de painel recomendada aqui: **3 mm**. Atrás do painel o conector ocupa ~25 mm; com a curva do cabo AWG 18, reserve **~35 mm**. Use `xlr_recorte()` do `.scad` para cortar o painel.
+Para o case: o corpo (Ø 18,0) passa por um furo **Ø 19,0** e a flange fica do lado de **fora** do painel, presa por 2 M3 (porca ou insert térmico do lado de dentro). Espessura de painel recomendada aqui: **3 mm**. Atrás do painel o corpo ocupa 18 mm e, com os terminais, ~24 mm; com a curva do cabo AWG 18, reserve **~35 mm**. Use `xlr_recorte()` do `.scad` para cortar o painel.
 
 ## Fonte SMPS 5 V 10 A
 
-Medidas das fotos (≈ 2 mm de erro, porque a régua não estava na altura da tampa):
-
 | Parte | Medida |
 |-------|--------|
-| Tampa perfurada | ≈ 98 × 86 × 33 mm |
-| Comprimento total (chapa da base + borneira) | ≈ 118 mm |
-| Borneira | 5 bornes na borda curta, sai ≈ 10 mm da tampa |
+| Comprimento total (chapa da base + borneira) | **110,8 mm ✓** |
+| Largura | **80,0 mm ✓** |
+| Altura | **35 mm ✓** |
+| Tampa perfurada (comprimento) | ≈ 94 mm (proporção na foto) |
+| Borneira | 5 bornes na borda curta, ≈ 12 mm |
+| Furo de fixação na chapa da base | centro a **4,2 mm ✓** da borda; distância entre furos ainda falta |
 
 Para o case:
 - **Ventilação:** a tampa é toda furada. Deixe ≥ 5 mm de ar em volta da tampa e uma grade no case em cima ou dos lados da fonte.
@@ -173,7 +174,9 @@ Para o case:
 | N | N da fonte (fio azul) |
 | ⏚ (pino do meio) | ⏚ / FG da fonte (verde/amarelo) |
 
-Para o case: recorte retangular ≈ **30,6 × 34,6 mm** + 2 furos M3 a ≈ 40 mm, com a gaveta do fusível para **cima** (ou de lado, para dar para tirar). Use `iec_recorte()`. Painel de **3 mm** no lado da rede. Os terminais de trás precisam de **≈ 35 mm** livres atrás do painel (termorretrátil em todos).
+Medidas do paquímetro: a flange tem **30,5 mm** de largura e **5,3 mm** de espessura; no eixo das orelhas deu **26,7 mm**; a profundidade total (frente da flange até o fundo do corpo) é **21,6 mm**, então o corpo atrás da flange tem ~16 mm, mais os terminais.
+
+Para o case: recorte retangular ≈ **27,3 × 28,6 mm** (corpo + 0,6 mm de folga) + 2 furos M3 a ≈ 40 mm, com a gaveta do fusível para **cima** (ou de lado, para dar para tirar). Use `iec_recorte()`. Painel de **3 mm** no lado da rede. O corpo + terminais precisam de **≈ 35 mm** livres atrás do painel (termorretrátil em todos).
 
 ## AMS1117-3.3 (falta medida)
 
@@ -195,7 +198,7 @@ Não fotografado. No `.scad` está com ~22 × 11 mm. Pequeno; pode ficar colado 
    │ ┌───────────────────────┐  ┌──────────────┐  │
    │ │                       │  │ Pro Micro    │◄─┼─ janela USB
    │ │   FONTE SMPS 5V 10A   │  └──────────────┘  │
-   │ │   (≈ 118 × 86 × 33)   │  ESP-01 (antena →  │
+   │ │   (111 × 80 × 35)     │  ESP-01 (antena →  │
    │ │                       │       parede)      │
    │ │  borneira ►           │  AMS1117  1000 µF  │
    │ └───────────────────────┘  mic ─┐            │
@@ -203,15 +206,17 @@ Não fotografado. No `.scad` está com ~22 × 11 mm. Pequeno; pode ficar colado 
    └──────────────────────────┴──────┴────────────┘
 ```
 
-Envelope interno aproximado: **≈ 175 × 100 × 45 mm** (fonte de um lado, eletrônica do outro, com folga para ventilar e para os fios da borneira). Fica menor se a eletrônica for por **cima** da fonte numa plaquinha (≈ 145 × 100 × 60 mm), mas aí a fonte esquenta a eletrônica e o microfone pega mais ruído.
+Envelope interno aproximado: **≈ 165 × 95 × 45 mm** (fonte de um lado, eletrônica do outro, com folga para ventilar e para os fios da borneira). Fica menor se a eletrônica for por **cima** da fonte numa plaquinha (≈ 135 × 95 × 60 mm), mas aí a fonte esquenta a eletrônica e o microfone pega mais ruído.
 
-## O que medir com paquímetro antes do case final
+## O que ainda falta medir
 
-1. **Fonte SMPS:** C × L × A com paquímetro (as fotos dão ±2 mm), posição dos parafusos das abas.
-2. **Entrada IEC:** distância entre os 2 furos, tamanho do corpo atrás da flange.
-3. **XLR:** distância entre os centros dos 2 furos, Ø do corpo, tamanho da flange.
-4. **Botão:** largura do corpo e altura total (base até o topo do domo).
-5. **MAX4466:** distância entre os 2 furos.
-6. **AMS1117:** C × L.
+Já medido com paquímetro: fonte (C × L × A), XLR (Ø do corpo, altura, espessura da flange) e entrada IEC (largura da flange, eixo das orelhas, profundidade, espessura da flange).
+
+Falta:
+1. **Fonte:** distância entre os furos de fixação da chapa da base.
+2. **XLR:** distância entre os centros dos 2 furos dos parafusos (≈ 27 pela foto).
+3. **Entrada IEC:** distância entre os 2 furos (≈ 40) e a largura do corpo **atrás** da flange (a parte que entra no painel).
+4. **Botão:** altura total, da base até o topo do domo.
+5. **MAX4466:** distância entre os 2 furos. **AMS1117:** C × L.
 
 Com esses números é só trocar as variáveis no topo de cada módulo em `componentes.scad`.
