@@ -1,6 +1,6 @@
 # Cabeça do tubo — pinagem física e medidas para o case 3D
 
-O case pronto está em [26-CASE-CABECA-TUBO.md](26-CASE-CABECA-TUBO.md).
+O case pronto está em [26-CASE-CABECA-TUBO.md](26-CASE-CABECA-TUBO.md). Ele é **todo sem parafuso** (encaixes, travas e pinos impressos), com microfone e botão **na tampa**. As sugestões "Para o case" abaixo são as ideias iniciais; o doc 26 manda.
 
 Referência para desenhar o case da [cabeça do tubo](24-CABECA-TUBO.md): **onde fica cada pino em cada placa**, que fio sai de onde, e **as medidas** de cada peça. As ligações elétricas (o que liga em quê) continuam no doc 24; aqui está o lado mecânico.
 
@@ -106,7 +106,7 @@ Vista de frente (lado da cápsula), cápsula à esquerda, pinos à direita:
 | GND | GND |
 | OUT | A0 do Pro Micro |
 
-O **trimpot de ganho** fica no **verso** (lado oposto à cápsula). Para o case: a cápsula fica virada para uma **grade de furos** no painel (ex.: 7 furos Ø 1,5 dentro de Ø 8). Prenda com 2 parafusos M2 em pinos/postes impressos, deixando o verso acessível se quiser ajustar o ganho com o case aberto. Mantenha o microfone **longe da fonte** (ruído) e de preferência com uma **borracha/EVA** entre a placa e o case para não captar vibração.
+O **trimpot de ganho** fica no **verso** (lado oposto à cápsula). Para o case: a cápsula fica virada para uma **grade de furos** no painel (ex.: 7 furos Ø 1,5 dentro de Ø 8). No case final ele fica na **tampa**, preso por 2 travas que seguram a placa pelos lados compridos. Mantenha o microfone **longe da fonte** (ruído) e de preferência com uma **borracha/EVA** entre a placa e o case para não captar vibração.
 
 ## Botão TS-F007
 
@@ -121,7 +121,7 @@ O **trimpot de ganho** fica no **verso** (lado oposto à cápsula). Para o case:
 
 Use **duas pernas diagonais**: uma no **D7**, outra no **GND**. As pernas vêm dobradas para trás, então solde fios direto nelas.
 
-Para o case: furo **Ø 4,0** no painel; o corpo (≈ 7 × 7) fica atrás, apoiado num **bolso quadrado de 7,4 × 7,4** impresso na face de dentro, com uma travinha ou cola quente atrás. Painel de **2 mm** deixa o domo sobressair ~0,5 mm (dá para apertar com o dedo). Se preferir um botão maior, imprima uma **tampa/capa** que encaixa no domo.
+Para o case: furo **Ø 4,0**; o corpo (≈ 7 × 7) fica num **rebaixo de 7,4 × 7,4** por dentro. No case final ele fica na **tampa**, preso por uma lingueta impressa que desliza por baixo dele. Se preferir um botão maior, imprima uma **tampa/capa** que encaixa no domo.
 
 ## XLR 3 pinos macho (painel)
 
@@ -147,7 +147,7 @@ Vista de frente (pinos), trava em cima:
 
 Os números estão **moldados no plástico azul** atrás, ao lado de cada terminal.
 
-Para o case: o corpo (Ø 18,0) passa por um furo **Ø 19,0** e a flange fica do lado de **fora** do painel, presa por 2 M3 (porca ou insert térmico do lado de dentro). Espessura de painel recomendada aqui: **3 mm**. Atrás do painel o corpo ocupa 18 mm e, com os terminais, ~24 mm; com a curva do cabo AWG 18, reserve **~35 mm**. Use `xlr_recorte()` do `.scad` para cortar o painel.
+Para o case: o corpo (Ø 18,0) passa por um furo **Ø 19,0** e a flange fica do lado de **fora** do painel, presa por 2 pinos de trava impressos (furos Ø 3,2). Espessura de painel recomendada aqui: **3 mm**. Atrás do painel o corpo ocupa 18 mm e, com os terminais, ~24 mm; com a curva do cabo AWG 18, reserve **~35 mm**. Use `xlr_recorte()` do `.scad` para cortar o painel.
 
 ## Fonte SMPS 5 V 10 A
 
@@ -177,7 +177,7 @@ Para o case:
 
 Medidas do paquímetro: o corpo que entra no painel mede **30,5 × 26,7 mm** (26,7 no sentido das orelhas); a flange tem **5,3 mm** de espessura; a profundidade total (frente da flange até o fundo do corpo) é **21,6 mm**, então o corpo atrás da flange tem ~16 mm, mais os terminais.
 
-Para o case: recorte retangular **31,1 × 27,3 mm** (corpo + 0,6 mm de folga, o 27,3 no sentido das orelhas) + 2 furos M3 a ≈ 40 mm, com a gaveta do fusível para **cima** (ou de lado, para dar para tirar). Use `iec_recorte()`. Painel de **3 mm** no lado da rede. O corpo + terminais precisam de **≈ 35 mm** livres atrás do painel (termorretrátil em todos).
+Para o case: recorte retangular **31,1 × 27,3 mm** (corpo + 0,6 mm de folga, o 27,3 no sentido das orelhas) + 2 furos Ø 3,2 a ≈ 40 mm para os pinos de trava, com a gaveta do fusível para **cima** (ou de lado, para dar para tirar). Use `iec_recorte()`. Painel de **3 mm** no lado da rede. O corpo + terminais precisam de **≈ 35 mm** livres atrás do painel (termorretrátil em todos).
 
 ## AMS1117-3.3 (falta medida)
 
