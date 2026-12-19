@@ -8,7 +8,7 @@ Guia completo (ligações, alimentação, protocolo): [docs/24-CABECA-TUBO.md](.
 |------|-------|
 | Placa na IDE | Arduino Leonardo / SparkFun Pro Micro 5V 16MHz |
 | Biblioteca | FastLED |
-| DATA do tubo | D5 → 470 Ω → XLR pino 3 |
+| DATA do tubo | D5 → XLR pino 3 |
 | ESP-01 | Serial1 (D0/D1) a 115200 |
 | Microfone | A0 |
 | Botão | D7 → GND |

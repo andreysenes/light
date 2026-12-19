@@ -47,10 +47,10 @@ Vista de cima (componentes para cima), **USB à direita**:
 | Pino | Fileira / posição (da esquerda, USB à direita) | Liga em | Sugestão de cor |
 |------|-----------------------------------------------|---------|-----------------|
 | **D7** | cima, 3º | Botão | branco |
-| **D5** | cima, 5º | 470 Ω → XLR pino 3 (DATA) | verde |
+| **D5** | cima, 5º | XLR pino 3 (DATA), fio direto | verde |
 | **GND** | cima, 9º (ou 10º) | GND comum | preto |
 | **RX1 (D0)** | cima, 11º | TX do ESP-01 | amarelo |
-| **TX0 (D1)** | cima, 12º (junto do USB) | divisor 1 k/2 k → RX do ESP-01 | laranja |
+| **TX0 (D1)** | cima, 12º (junto do USB) | RX do adaptador ESP-01 5 V | laranja |
 | **A0** | baixo, 5º | OUT do MAX4466 | azul |
 | **VCC** | baixo, 9º | +5 V da fonte | vermelho |
 
@@ -70,16 +70,16 @@ Vista de cima (lado do chip), **antena para a direita**, pinos à esquerda:
     borda   interna
 ```
 
-| Pino | Liga em |
-|------|---------|
-| VCC | 3,3 V (AMS1117) |
-| EN / CH_PD | 3,3 V |
-| RST | 3,3 V via 10 kΩ |
-| GPIO0 | 3,3 V via 10 kΩ |
-| GPIO2 | 3,3 V via 10 kΩ |
-| TX | Pro Micro RX1 |
-| RX | divisor (1 kΩ do TX0 / 2 kΩ ao GND) |
+O ESP-01S encaixa no soquete 2×4 do **adaptador ESP-01 5 V** (regulador + conversor de nível). Os fios saem da barra de 4 pinos do adaptador:
+
+| Pino do adaptador | Liga em |
+|-------------------|---------|
+| VCC | +5 V |
 | GND | GND |
+| TX | Pro Micro RX1 |
+| RX | Pro Micro TX0 |
+
+Sem AMS1117, divisor ou resistores de 10 kΩ (ver [24-CABECA-TUBO.md](24-CABECA-TUBO.md#sem-resistores-e-capacitores-o-que-se-arrisca)).
 
 > A placa não tem serigrafia dos pinos. VCC e GND ficam em **cantos opostos**. Antes de ligar, confira com multímetro (continuidade): o **GND** do ESP-01 tem continuidade com o GND do seu adaptador USB de gravação.
 
@@ -102,7 +102,7 @@ Vista de frente (lado da cápsula), cápsula à esquerda, pinos à direita:
 
 | Pino | Liga em |
 |------|---------|
-| VCC | 3,3 V |
+| VCC | 5 V |
 | GND | GND |
 | OUT | A0 do Pro Micro |
 
