@@ -1,5 +1,7 @@
 # Cabeça do tubo — pinagem física e medidas para o case 3D
 
+O case pronto está em [26-CASE-CABECA-TUBO.md](26-CASE-CABECA-TUBO.md).
+
 Referência para desenhar o case da [cabeça do tubo](24-CABECA-TUBO.md): **onde fica cada pino em cada placa**, que fio sai de onde, e **as medidas** de cada peça. As ligações elétricas (o que liga em quê) continuam no doc 24; aqui está o lado mecânico.
 
 Modelos 3D simplificados de todas as peças: [`hardware/cabeca-tubo/componentes.scad`](../hardware/cabeca-tubo/componentes.scad) (`use <componentes.scad>` no arquivo do case — `use`, não `include`, para não desenhar a vitrine junto — e chame `pro_micro()`, `esp01()`, `max4466()`, `btn_tsf007()`, `xlr_macho_painel()`, `xlr_recorte()`, `ams1117()`, `smps_5v10a()`, `smps_berco()`, `iec_c14_fusivel()`, `iec_recorte()`).

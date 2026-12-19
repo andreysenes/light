@@ -22,6 +22,7 @@ Firmware:
 - [firmware/cabeca-tubo-esp01/](../firmware/cabeca-tubo-esp01/)
 
 Pinagem física e medidas para o case 3D: [25-CABECA-TUBO-PINAGEM-CASE.md](25-CABECA-TUBO-PINAGEM-CASE.md)
+Case 3D (STL para imprimir): [26-CASE-CABECA-TUBO.md](26-CASE-CABECA-TUBO.md)
 
 ---
 
