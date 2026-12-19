@@ -1,7 +1,7 @@
 // Cabeça do tubo — modelos simplificados dos componentes (para desenhar o case)
 // Medidas em mm. Valores com "MEDIR" vieram de foto com régua (±1 mm):
 // confirme com paquímetro antes de imprimir a peça final.
-// Use:  include <componentes.scad>   e chame os módulos dentro do seu case.
+// Use:  use <componentes.scad>   (use, não include: include desenharia a vitrine junto)
 // Origem de cada peça: canto inferior esquerdo da placa, face de baixo da PCB em z=0
 // (XLR e botão: centro da face frontal, que encosta no painel, em z=0).
 
