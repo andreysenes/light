@@ -17,7 +17,8 @@ Guia completo (ligações, alimentação, protocolo): [docs/24-CABECA-TUBO.md](.
 
 | Define | Padrão | Quando mudar |
 |--------|--------|--------------|
-| `POWER_FROM_SUPPLY` | `0` (só USB, 350 mA) | `1` com fonte 5 V externa (limite 4 A) |
+| `POWER_FROM_SUPPLY` | `1` (fonte 5 V 10 A, limite 4 A) | `0` para testar só no USB (350 mA) |
+| `TUBE_END_INJECTION` | `0` | `1` se levar 5 V/GND da fonte também à ponta final do tubo (limite 8 A) |
 | `LED_TYPE` | `WS2812B` | `WS2811` se for o tubo D15 antigo |
 | `COLOR_ORDER` | `GRB` | Se vermelho e verde aparecerem trocados |
 | `NUM_LEDS` | `200` | Outro comprimento (50 por metro) |

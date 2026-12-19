@@ -11,8 +11,9 @@ Cabeça simples que **sozinha** controla o tubo WS2812B de **4 m (200 LEDs)**: r
 | **XLR 3 pinos fêmea** (painel) | 1 = GND · 2 = +5 V · 3 = DATA |
 | **Tubo WS2812B** 5 V, 50 LED/m, 4 m | 200 pixels |
 | **AMS1117-3.3** (módulo) | 3,3 V para ESP-01 e microfone |
+| **Fonte SMPS 5 V 10 A 50 W** (100–240 V) | Energia de tudo, incluindo o tubo pelo XLR |
 
-> **Microfone:** o pedido citava "MAX3366"; esse chip não existe como microfone. O firmware assume o **MAX4466** (saída analógica). Um **MAX9814** também serve, ligado do mesmo jeito.
+> **Microfone:** **MAX4466** (saída analógica, confirmado). Um MAX9814 também serviria, ligado do mesmo jeito.
 >
 > **Tipo de LED:** docs antigas citam o tubo D15 como **WS2811**. Se for esse, troque `LED_TYPE` para `WS2811` e teste `COLOR_ORDER`.
 
@@ -26,7 +27,7 @@ Firmware:
 
 ```
                          ┌──────────────────────── CABEÇA ─────────────────────────┐
- Fonte 5 V ──(borne)──┬──┼──► VCC Pro Micro                                         │
+ SMPS 5V 10A V+ ─────┬──┼──► VCC Pro Micro                                         │
  (ou USB do Pro Micro)│  │                                                         │
                       ├──┼──► AMS1117-3.3 ──┬──► VCC + EN (CH_PD) ESP-01            │
                       │  │                  └──► VCC MAX4466                        │
@@ -95,16 +96,50 @@ Cada LED WS2812B puxa até **60 mA** em branco total. **200 LEDs = 12 A.** O Pro
 
 O firmware limita a corrente com `MAX_MILLIAMPS` (o FastLED reduz o brilho automaticamente quando a cena pediria mais).
 
-| `POWER_FROM_SUPPLY` | De onde vem o 5 V | Limite no firmware | Resultado |
-|---------------------|-------------------|--------------------|-----------|
-| **0** (padrão) | Só o **USB** do Pro Micro | **350 mA** | Funciona sem nada extra, mas o tubo fica **fraco**. Bom para testar. |
-| **1** | **Fonte 5 V** (≥ 5 A; a de 10 A do projeto serve) no VCC | **4000 mA** | Brilho de verdade. |
+### Fonte: SMPS 100–240 V → 5 V 10 A 50 W
 
-Com a fonte externa:
-- Fio **AWG 18** (ou mais grosso) da fonte até a cabeça e no cabo XLR (pinos 1 e 2).
-- XLR barato aguenta uns **5 A**; por isso o limite de 4 A.
-- Em brilho alto, o fim do tubo pode amarelar (queda de tensão). Se acontecer, leve **+5 V e GND** também à **ponta final** do tubo.
-- Para gravar com a fonte ligada, tudo bem se a sua placa tem o diodo entre USB e VCC (ver [22-MANUAL-MONTAGEM.md](22-MANUAL-MONTAGEM.md)). Na dúvida, desligue a fonte enquanto o USB estiver conectado.
+É a fonte "colmeia" de caixa metálica com borneira. Ela fica **dentro da cabeça** (ou presa nela) e alimenta tudo: Pro Micro, ESP-01, microfone e o tubo pelo XLR.
+
+```
+ Tomada ── cabo com terra ──► [interruptor] ──► [fusível 2 A] ──► L  ┐
+                                                              N  ├─ SMPS 5 V 10 A
+                                                              ⏚  ┘   (borneira)
+                                                                     │
+                                         V+ ──┬── VCC Pro Micro      │
+                                              ├── AMS1117-3.3 → ESP-01, MAX4466
+                                              ├── [1000 µF]
+                                              └── XLR pino 2 ──► tubo
+                                         V− ──┴── GND comum → XLR pino 1 + shell
+```
+
+| Borne da fonte | Liga em |
+|----------------|---------|
+| **L** | Fase da tomada, passando por **fusível 2 A** (e interruptor, se quiser) |
+| **N** | Neutro |
+| **⏚ / FG** | Terra da tomada (fio verde/amarelo). Prende também a caixa, se for metálica |
+| **V+** (+V) | Barramento +5 V |
+| **V−** (COM / −V) | GND comum |
+| **V.ADJ** (trimpot) | Ajustar para **5,0–5,1 V** com multímetro, sem carga, antes de ligar a placa |
+
+Cuidados:
+- O lado **L/N é tensão de rede (127/220 V)**. Ligue os fios com a fonte **fora da tomada**, use terminal ou estanho + termorretrátil, e feche a tampa antes de testar. Se tiver dúvida, peça ajuda a um eletricista.
+- Fontes desse tipo antigas têm chave **110/220 V** na lateral. Se a sua tiver, coloque na tensão da sua tomada. A do anúncio (100–240 V) é automática.
+- Fio **AWG 18** (ou mais grosso) do V+/V− até a cabeça e no cabo XLR (pinos 1 e 2).
+- A fonte esquenta com carga alta: deixe a grade/ventilação livre.
+
+### Limite de corrente no firmware
+
+| Ajuste no `.ino` | Ligação | Limite | Para quê |
+|------------------|---------|--------|----------|
+| `POWER_FROM_SUPPLY 1` (padrão) | Fonte → cabeça → XLR → tubo | **4 A** | XLR barato aguenta uns 5 A. Brilho bom para efeitos. |
+| `POWER_FROM_SUPPLY 1` + `TUBE_END_INJECTION 1` | Igual, **mais** um par AWG 18 levando V+/V− da fonte direto à **ponta final** do tubo | **8 A** | Branco forte sem esquentar o XLR nem amarelar o fim do tubo. Fica 20 % abaixo dos 10 A da fonte. |
+| `POWER_FROM_SUPPLY 0` | Só USB do Pro Micro, sem fonte | **350 mA** | Teste na bancada. Tubo bem fraco. |
+
+Os 10 A da fonte não chegam aos 12 A de 200 LEDs em branco total, mas o limite no firmware garante que isso nunca aconteça.
+
+### USB + fonte ao mesmo tempo
+
+Para gravar com a fonte ligada, tudo bem se a sua placa tem o diodo entre USB e VCC (ver [22-MANUAL-MONTAGEM.md](22-MANUAL-MONTAGEM.md)). Na dúvida, desligue a fonte enquanto o USB estiver conectado.
 
 ## XLR
 
@@ -199,7 +234,9 @@ Respostas do Pro Micro:
 | 1 | MAX4466 (ou MAX9814) |
 | 1 | Botão TS-F007 |
 | 1 | XLR 3 pinos fêmea de painel |
-| 1 | Borne / jack DC para a fonte 5 V (se usar fonte) |
+| 1 | **Fonte SMPS 100–240 V → 5 V 10 A 50 W** (já tem) |
+| 1 | Porta-fusível + fusível **2 A** retardo (lado da rede) |
+| 1 | Cabo de força com terra (ou conector C14 de painel) + interruptor opcional |
 | 1 | 470 Ω (DATA) |
 | 1 | 1 kΩ + 1 2 kΩ (divisor RX do ESP) |
 | 3 | 10 kΩ (RST, GPIO0, GPIO2 do ESP — o ESP-01S já tem) |

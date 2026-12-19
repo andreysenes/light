@@ -32,11 +32,17 @@
 
 // De onde vem a corrente do tubo:
 //   0 = só o USB do Pro Micro (≤ 500 mA no total: tubo fica fraco, só teste)
-//   1 = fonte 5 V externa entrando na cabeça (recomendado)
-#define POWER_FROM_SUPPLY 0
+//   1 = fonte SMPS 5 V 10 A 50 W dentro da cabeça (padrão)
+#define POWER_FROM_SUPPLY 1
 
-#if POWER_FROM_SUPPLY
-  #define MAX_MILLIAMPS 4000     // limite do cabo/contato XLR; fonte ≥ 5 A
+// 1 = há um par de fios grossos levando 5 V/GND da fonte direto à ponta
+//     final do tubo (injeção). Libera mais corrente sem passar tudo no XLR.
+#define TUBE_END_INJECTION 0
+
+#if POWER_FROM_SUPPLY && TUBE_END_INJECTION
+  #define MAX_MILLIAMPS 8000     // fonte 10 A com folga de 20 %
+#elif POWER_FROM_SUPPLY
+  #define MAX_MILLIAMPS 4000     // limite do contato/cabo XLR barato
 #else
   #define MAX_MILLIAMPS 350      // sobra p/ Pro Micro + ESP-01 no USB
 #endif
