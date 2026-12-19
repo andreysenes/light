@@ -105,11 +105,35 @@ module xlr_recorte(esp = 3) {
 }
 
 // ---------------- Fonte SMPS 5 V 10 A 50 W ----------------
-// Valores típicos de fonte "colmeia" 50 W (S-50-5). MEDIR a sua.
-smps_l = 99; smps_w = 82; smps_h = 36;
+// Medida das fotos do Andrey (±2 mm, MEDIR com paquímetro):
+// tampa perfurada ≈ 98 × 86 × 33; chapa da base com abas e borneira ≈ 118 de comprimento.
+smps_l = 98; smps_w = 86; smps_h = 33;     // tampa perfurada
+smps_base_l = 118; smps_base_t = 1.5;      // chapa da base (passa por baixo da borneira)
+smps_term_l = 10; smps_term_h = 18;        // borneira de 5 bornes na borda curta
 module smps_5v10a() {
-    color("lightgray") cube([smps_l, smps_w, smps_h]);
-    color("black") translate([-6, 5, 3]) cube([6, smps_w - 10, 14]); // borneira na borda curta
+    color("silver") translate([-6, 0, 0]) cube([smps_base_l, smps_w, smps_base_t]);
+    color("lightgray") translate([0, 0, smps_base_t]) cube([smps_l, smps_w, smps_h]);
+    color("black") translate([smps_l, 8, smps_base_t]) cube([smps_term_l, smps_w - 16, smps_term_h]);
+}
+
+// ---------------- Entrada AC IEC C14 com porta-fusível (painel, 2 parafusos) ----------------
+// Medidas típicas desse modelo; MEDIR o seu.
+iec_fl_l = 49; iec_fl_w = 38; iec_fl_t = 3;     // flange com as orelhas (MEDIR)
+iec_body_l = 30; iec_body_w = 34; iec_body_h = 25;  // (MEDIR) corpo atrás do painel (inclui gaveta do fusível)
+iec_hole_dist = 40; iec_hole_d = 3.2;
+// z=0 = face frontal da flange
+module iec_c14_fusivel() {
+    color("dimgray") difference() {
+        translate([-iec_fl_l/2, -iec_fl_w/2, -iec_fl_t]) cube([iec_fl_l, iec_fl_w, iec_fl_t]);
+        for (s = [-1, 1]) translate([s*iec_hole_dist/2, 0, -5]) cylinder(d = iec_hole_d, h = 10);
+    }
+    color("dimgray") translate([-iec_body_l/2, -iec_body_w/2, -iec_fl_t - iec_body_h]) cube([iec_body_l, iec_body_w, iec_body_h]);
+}
+module iec_recorte(esp = 3) {
+    translate([0, 0, -esp - 1]) {
+        translate([-(iec_body_l + 0.6)/2, -(iec_body_w + 0.6)/2, 0]) cube([iec_body_l + 0.6, iec_body_w + 0.6, esp + 2]);
+        for (s = [-1, 1]) translate([s*iec_hole_dist/2, 0, 0]) cylinder(d = iec_hole_d, h = esp + 2);
+    }
 }
 
 // ---------------- Módulo AMS1117-3.3 ----------------
@@ -128,6 +152,7 @@ module vitrine() {
     translate([150, 10, 0])   rotate([180, 0, 0]) xlr_macho_painel();
     translate([185, 0, 0])    ams1117();
     translate([0, 35, 0])     smps_5v10a();
+    translate([150, 70, 0])   rotate([180, 0, 0]) iec_c14_fusivel();
 }
 
 vitrine();

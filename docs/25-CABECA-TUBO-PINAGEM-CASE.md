@@ -2,7 +2,7 @@
 
 Referência para desenhar o case da [cabeça do tubo](24-CABECA-TUBO.md): **onde fica cada pino em cada placa**, que fio sai de onde, e **as medidas** de cada peça. As ligações elétricas (o que liga em quê) continuam no doc 24; aqui está o lado mecânico.
 
-Modelos 3D simplificados de todas as peças: [`hardware/cabeca-tubo/componentes.scad`](../hardware/cabeca-tubo/componentes.scad) (`include` no arquivo do case e use `pro_micro()`, `esp01()`, `max4466()`, `btn_tsf007()`, `xlr_macho_painel()`, `xlr_recorte()`, `ams1117()`, `smps_5v10a()`).
+Modelos 3D simplificados de todas as peças: [`hardware/cabeca-tubo/componentes.scad`](../hardware/cabeca-tubo/componentes.scad) (`include` no arquivo do case e use `pro_micro()`, `esp01()`, `max4466()`, `btn_tsf007()`, `xlr_macho_painel()`, `xlr_recorte()`, `ams1117()`, `smps_5v10a()`, `iec_c14_fusivel()`, `iec_recorte()`).
 
 ![Peças](../hardware/cabeca-tubo/vitrine.png)
 
@@ -20,7 +20,8 @@ Modelos 3D simplificados de todas as peças: [`hardware/cabeca-tubo/componentes.
 | **Botão TS-F007** | corpo ≈ 7 × 7 · altura total ≈ 6,6 · domo Ø ≈ 3,5 | 4 pernas dobradas → solda fio; prender por trás | Furo no painel **Ø 4,0** para o domo passar |
 | **XLR macho painel** | flange ≈ 34 × 20 × 1,5 · corpo Ø ≈ 19,5 × 19,5 atrás | 2 parafusos M3, ≈ 27 mm entre centros | Furo **Ø 20,5** + 2× Ø 3,2 · reservar **~35 mm** atrás do painel (corpo + solda + curva do cabo) |
 | **AMS1117-3.3** (módulo) | ≈ 22 × 11 × 1,6 (varia) | Fios / fita dupla-face | Não fotografado: medir |
-| **Fonte SMPS 5 V 10 A 50 W** | **≈ 99 × 82 × 36** (típico S-50-5) | Furos M3/M4 na base ou lateral | Não fotografada: **medir** · peça maior, define o tamanho do case |
+| **Fonte SMPS 5 V 10 A 50 W** | tampa ≈ 98 × 86 × 33 · **≈ 118** de comprimento com borneira e abas | Abas da chapa da base com parafuso | Peça maior, define o tamanho do case · ventilação + acesso à borneira |
+| **Entrada AC IEC C14 com fusível** | flange ≈ 49 × 38 · corpo ≈ 30 × 34 × 25 atrás | 2 parafusos M3, ≈ 40 mm entre centros | Recorte retangular ≈ 30,6 × 34,6 · fusível **2 A** na gaveta |
 
 ---
 
@@ -146,12 +147,37 @@ Os números estão **moldados no plástico azul** atrás, ao lado de cada termin
 
 Para o case: o corpo passa por um furo **Ø 20,5** e a flange fica do lado de **fora** do painel, presa por 2 M3 (porca ou insert térmico do lado de dentro). Espessura de painel recomendada aqui: **3 mm**. Atrás do painel o conector ocupa ~25 mm; com a curva do cabo AWG 18, reserve **~35 mm**. Use `xlr_recorte()` do `.scad` para cortar o painel.
 
-## Fonte SMPS e AMS1117 (faltam medidas)
+## Fonte SMPS 5 V 10 A
 
-Essas duas não vieram nas fotos. No `.scad` estão com valores típicos:
+Medidas das fotos (≈ 2 mm de erro, porque a régua não estava na altura da tampa):
 
-- **SMPS 5 V 10 A 50 W:** 99 × 82 × 36 mm, borneira numa borda curta. É a peça que define o tamanho do case: precisa de **ventilação** (grade em cima/lado) e de **acesso à borneira** (L, N, ⏚, V+, V−) e ao trimpot V.ADJ.
-- **AMS1117-3.3:** ~22 × 11 mm. Pequeno; pode ficar colado com dupla-face perto do ESP-01.
+| Parte | Medida |
+|-------|--------|
+| Tampa perfurada | ≈ 98 × 86 × 33 mm |
+| Comprimento total (chapa da base + borneira) | ≈ 118 mm |
+| Borneira | 5 bornes na borda curta, sai ≈ 10 mm da tampa |
+
+Para o case:
+- **Ventilação:** a tampa é toda furada. Deixe ≥ 5 mm de ar em volta da tampa e uma grade no case em cima ou dos lados da fonte.
+- **Borneira acessível** (L, N, ⏚, V−, V+) e o trimpot **V.ADJ** ao lado dela, com uns **25 mm livres** na frente para os fios dobrarem.
+- **Fixação:** pelas abas da chapa da base (parafusos que já vêm nela) em postes impressos com insert M3, ou um trilho que prende as abas.
+- Separe o lado da **rede (L/N)** da eletrônica de 5 V com uma paredinha impressa, se der.
+
+## Entrada AC IEC C14 com porta-fusível
+
+É a tomada de painel tipo computador, com a gaveta do fusível em cima ("USE ONLY WITH 250V FUSE"). Coloque nela o fusível **2 A** do doc 24, aí não precisa de porta-fusível separado.
+
+| Terminal atrás | Liga em |
+|----------------|---------|
+| L (fase, passa pelo fusível) | L da fonte (fio marrom) |
+| N | N da fonte (fio azul) |
+| ⏚ (pino do meio) | ⏚ / FG da fonte (verde/amarelo) |
+
+Para o case: recorte retangular ≈ **30,6 × 34,6 mm** + 2 furos M3 a ≈ 40 mm, com a gaveta do fusível para **cima** (ou de lado, para dar para tirar). Use `iec_recorte()`. Painel de **3 mm** no lado da rede. Os terminais de trás precisam de **≈ 35 mm** livres atrás do painel (termorretrátil em todos).
+
+## AMS1117-3.3 (falta medida)
+
+Não fotografado. No `.scad` está com ~22 × 11 mm. Pequeno; pode ficar colado com dupla-face perto do ESP-01.
 
 ---
 
@@ -160,7 +186,7 @@ Essas duas não vieram nas fotos. No `.scad` estão com valores típicos:
 ```
          PAINEL FRONTAL                        PAINEL TRASEIRO
    ┌──────────────────────────┐           ┌──────────────────────────┐
-   │  [XLR OUT]  (●)  ⠿⠿⠿    │           │  [AC + fusível]  [chave] │
+   │  [XLR OUT]  (●)  ⠿⠿⠿    │           │  [IEC C14 + fusível]     │
    │             btn  mic     │           │  ▤▤▤ ventilação ▤▤▤      │
    └──────────────────────────┘           └──────────────────────────┘
 
@@ -169,7 +195,7 @@ Essas duas não vieram nas fotos. No `.scad` estão com valores típicos:
    │ ┌───────────────────────┐  ┌──────────────┐  │
    │ │                       │  │ Pro Micro    │◄─┼─ janela USB
    │ │   FONTE SMPS 5V 10A   │  └──────────────┘  │
-   │ │   (≈ 99 × 82 × 36)    │  ESP-01 (antena →  │
+   │ │   (≈ 118 × 86 × 33)   │  ESP-01 (antena →  │
    │ │                       │       parede)      │
    │ │  borneira ►           │  AMS1117  1000 µF  │
    │ └───────────────────────┘  mic ─┐            │
@@ -177,14 +203,15 @@ Essas duas não vieram nas fotos. No `.scad` estão com valores típicos:
    └──────────────────────────┴──────┴────────────┘
 ```
 
-Envelope interno aproximado: **≈ 150 × 95 × 45 mm** (fonte de um lado, eletrônica do outro). Fica menor se a eletrônica for por **cima** da fonte numa plaquinha (≈ 105 × 90 × 60 mm), mas aí a fonte esquenta a eletrônica e o microfone pega mais ruído.
+Envelope interno aproximado: **≈ 175 × 100 × 45 mm** (fonte de um lado, eletrônica do outro, com folga para ventilar e para os fios da borneira). Fica menor se a eletrônica for por **cima** da fonte numa plaquinha (≈ 145 × 100 × 60 mm), mas aí a fonte esquenta a eletrônica e o microfone pega mais ruído.
 
 ## O que medir com paquímetro antes do case final
 
-1. **Fonte SMPS:** C × L × A, posição e diâmetro dos furos de fixação, posição da borneira.
-2. **XLR:** distância entre os centros dos 2 furos, Ø do corpo, tamanho da flange.
-3. **Botão:** largura do corpo e altura total (base até o topo do domo).
-4. **MAX4466:** distância entre os 2 furos.
-5. **AMS1117:** C × L.
+1. **Fonte SMPS:** C × L × A com paquímetro (as fotos dão ±2 mm), posição dos parafusos das abas.
+2. **Entrada IEC:** distância entre os 2 furos, tamanho do corpo atrás da flange.
+3. **XLR:** distância entre os centros dos 2 furos, Ø do corpo, tamanho da flange.
+4. **Botão:** largura do corpo e altura total (base até o topo do domo).
+5. **MAX4466:** distância entre os 2 furos.
+6. **AMS1117:** C × L.
 
 Com esses números é só trocar as variáveis no topo de cada módulo em `componentes.scad`.
