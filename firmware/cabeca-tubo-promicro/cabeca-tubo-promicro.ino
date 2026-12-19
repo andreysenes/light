@@ -177,7 +177,7 @@ void renderWave() {
     uint8_t a = sin8(i * 7 - p);
     uint8_t b = sin8(i * 3 + p / 3);
     uint8_t v = scale8(a, b);
-    leds[i] = CHSV(cfg.hue + i / 6, cfg.sat, dim8_video(v));
+    leds[i] = CHSV(cfg.hue + i / 6, cfg.sat, scale8(v, v));
   }
 }
 
