@@ -35,8 +35,7 @@ Cabe em mesa de impressão de 220 × 220 mm.
 | **XLR macho** | Frente, direita | Furo Ø 19 com a flange por fora. **2 pinos de trava** impressos passam pela flange e pela parede e clicam do lado de dentro |
 | **Entrada IEC** | Fundo, direita | Recorte 27,3 × 31,1 (orelhas na horizontal) com a flange por fora. **2 pinos de trava** (mais compridos) nas orelhas |
 | **Pro Micro** | Direita, meio | Plataforma estreita (as pernas e fios das bordas ficam livres embaixo) e trilhos dos lados. Encaixe o USB na **janela de 11 × 7,5 mm** da lateral e abaixe a outra ponta até a **trava** de trás clicar por cima da placa. Dá para regravar pelo USB sem abrir a caixa |
-| **ESP-01** | Entre a fonte e o Pro Micro | Dois pilares com ranhura de 1,4 mm. O ESP-01 desliza de cima, em pé, antena para cima, pinos virados para o Pro Micro |
-| AMS1117, capacitores, resistores | Soltos | Ficam pendurados nos próprios fios, com termorretrátil (ou fita dupla-face no chão, perto do ESP-01) |
+| **Adaptador ESP-01 5 V** (com o ESP-01S) | Frente, entre a fonte e o XLR | **Berço** com 4 cantoneiras (a placa apoia a 3 mm do chão, com folga para as soldas) e **2 travas** nos lados compridos que clicam por cima da placa. As bordas curtas ficam livres: a barra de 4 pinos fica virada para o fundo. A antena fica para cima, a ~20 mm da borneira, e a tampa ainda passa 14 mm acima do ESP-01S |
 
 ### Pinos de trava
 
@@ -65,7 +64,7 @@ Se preferir comprar pronto: **rebite plástico de pressão** (push rivet) de 3 m
 1. Encaixe o **XLR** (frente) e a **IEC** (fundo) com a flange por fora e trave cada um com os 2 pinos.
 2. Encaixe a **fonte** no berço, com a borneira virada para a direita.
 3. Ligue a **rede** (IEC → fonte: L marrom, N azul, terra verde/amarelo) com termorretrátil em tudo, **antes** de pôr as placas. Fusível de 2 A na gaveta da IEC.
-4. Encaixe o **Pro Micro** (USB na janela, depois abaixe até a trava clicar) e o **ESP-01** na guia.
+4. Encaixe o **Pro Micro** (USB na janela, depois abaixe até a trava clicar) e aperte o **adaptador ESP-01 5 V** (já com o ESP-01S) no berço até as travas clicarem.
 5. Na **tampa**: aperte o **microfone** até as travas clicarem (cápsula para a grade). Coloque o **botão** no rebaixo e passe a **lingueta** pelos túneis.
 6. Faça as ligações de baixa tensão do [doc 24](24-CABECA-TUBO.md). Deixe **~15 cm de folga** nos fios do mic e do botão, para abrir a tampa e virar ela de lado. Mantenha os fios da rede longe dos fios de 5 V e do microfone.
 7. Teste com a caixa aberta (V.ADJ da fonte em 5,0–5,1 V) e depois feche: encaixe a aba e aperte até as 6 travas clicarem.
@@ -82,7 +81,8 @@ Tudo no topo de `case_cabeca_tubo.scad`. Depois rode `./export-stl.sh` (precisa 
 | `btn_fit`, `lid_skin` | Rebaixo do botão e quanto o domo sobressai |
 | `tab_bump`, `tab_t` | Força das travas da tampa (dente maior ou trava mais grossa = mais duro) |
 | `folga` | Folga do berço da fonte (0,4 mm). Aumente se a sua impressora "engorda" as peças |
+| `adp_l`, `adp_w` | Tamanho da placa do adaptador ESP-01 5 V (26 × 20, **estimado**): meça a sua antes de imprimir |
 
 Para ver as peças dentro da caixa, abra o `.scad` no OpenSCAD com `PART = "montagem"` (padrão). `MOSTRAR_TAMPA = true` mostra a tampa por cima.
 
-> **Ainda não medido com paquímetro:** distância dos furos do XLR e da IEC, e a posição exata das pernas do botão. Se as pernas baterem na lingueta, estreite `strip_w`.
+> **Ainda não medido com paquímetro:** distância dos furos do XLR e da IEC, o tamanho do adaptador ESP-01 5 V, e a posição exata das pernas do botão. Se as pernas baterem na lingueta, estreite `strip_w`.

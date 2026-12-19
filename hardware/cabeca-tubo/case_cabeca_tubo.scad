@@ -4,7 +4,7 @@
 //   - tampa presa por 6 travas que clicam em janelas das paredes
 //   - microfone e botão na tampa, presos por travas
 //   - XLR e entrada IEC presos com pinos de trava impressos (PART="pinos")
-//   - Pro Micro com trava atrás e USB na janela; ESP-01 numa guia com ranhura
+//   - Pro Micro com trava atrás e USB na janela; adaptador ESP-01 5 V num berço com travas
 // Medidas das peças: docs/25-CABECA-TUBO-PINAGEM-CASE.md
 //
 // PART = "base" | "tampa" | "pinos" | "montagem" (prévia com as peças)
@@ -75,10 +75,14 @@ pm_usb_over = 1.2;
 pm_x0 = in_l - pm_usb_over - pm_l;
 usb_win_w = 11; usb_win_h = 7.5;
 
-// ---------------- ESP-01 (em pé, guia com ranhura) ----------------
-esp_x = 125;
-esp_y0 = 43; esp_l = 24.8; esp_w = 14.3;
-esp_z0 = 10;
+// ---------------- Adaptador ESP-01 5 V (berço com travas) ----------------
+// Placa ~26 × 20 (MEDIR). Fica deitada na frente, entre a fonte e o XLR, com o ESP-01S
+// em pé e a antena para cima, a ~20 mm da borneira da fonte.
+adp_l = 26; adp_w = 20; adp_pcb = 1.6;  // comprimento (Y) × largura (X)
+adp_fit = 0.4;
+adp_x0 = 116;                           // borda esquerda da placa (coordenadas internas)
+adp_y0 = 4;                             // borda da frente da placa
+adp_z = 3;                              // face de baixo da placa (folga para as soldas)
 
 // ---------------- Tampa: aba e travas ----------------
 lip_h = 3; lip_t = 1.2; lip_gap = 0.4;
@@ -115,7 +119,7 @@ module base() {
             at_in() {
                 berco();
                 pm_berco();
-                esp_guia();
+                adp_berco();
             }
         }
         at_in() {
@@ -185,10 +189,27 @@ module pm_berco() {
     }
 }
 
-module esp_guia() {
-    for (y = [esp_y0 - 1.6, esp_y0 + esp_w - 1.2]) translate([esp_x - 2.5, y, -0.5]) difference() {
-        cube([5, 2.8, esp_z0 + 12.5]);
-        translate([2.5 - 0.7, (y < esp_y0 ? 1.3 : -1), esp_z0 + 0.5]) cube([1.4, 2.8, 13]);
+// Berço do adaptador ESP-01 5 V: 4 cantoneiras com degrau (a placa apoia em z = adp_z)
+// e 2 travas nos lados compridos. As bordas curtas ficam livres para a barra de pinos.
+module adp_berco() {
+    L = adp_l + adp_fit; W = adp_w + adp_fit;
+    x0 = adp_x0 - adp_fit/2; y0 = adp_y0 - adp_fit/2;
+    c = 4; t = 1.2;
+    for (cx = [0, 1]) for (cy = [0, 1]) translate([x0 + cx*W, y0 + cy*L, -0.5]) mirror([cx, 0, 0]) mirror([0, cy, 0]) {
+        // degrau de apoio
+        cube([c, c, adp_z + 0.5]);
+        // cantoneira em L que segura a placa no lugar
+        translate([-t, -t, 0]) cube([c + t, t, adp_z + 0.5 + adp_pcb + 1.5]);
+        translate([-t, -t, 0]) cube([t, c + t, adp_z + 0.5 + adp_pcb + 1.5]);
+    }
+    // travas no meio dos lados compridos (lados X), dente por cima da placa
+    arm_h = adp_z + adp_pcb + 0.2;
+    for (s = [0, 1]) translate([s == 0 ? x0 - 1.0 : x0 + W, y0 + L/2 - 4, -0.5]) {
+        cube([1.0, 8, arm_h + 0.5 + 1.0]);
+        translate([s == 0 ? 1.0 : 0, 0, arm_h + 0.5]) hull() {
+            cube([0.01, 8, 1.0]);
+            translate([s == 0 ? 0 : -0.6, 0, 0]) cube([0.6, 8, 0.3]);
+        }
     }
 }
 
@@ -338,7 +359,8 @@ module montagem() {
     at_in() {
         translate([pocket_x0 + folga/2, pocket_y0 + folga/2, 0]) smps_5v10a();
         translate([pm_x0, pm_y, pm_z]) pro_micro(pinos = false);
-        translate([esp_x + 0.5, esp_y0, esp_z0]) rotate([0, -90, 0]) esp01();
+        // adaptador: barra de pinos virada para o fundo (+Y), soquete/ESP perto da frente
+        translate([adp_x0, adp_y0 + adp_l, adp_z]) rotate([0, 0, -90]) adaptador_esp01();
         translate([xlr_x, -wall - xlr_flange_t, xlr_z]) rotate([90, 0, 0]) xlr_macho_painel();
         translate([iec_x, in_w + wall + 5.3, iec_z]) rotate([-90, 0, 0]) iec_c14_fusivel();
         // mic e botão pendurados na tampa
