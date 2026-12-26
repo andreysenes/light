@@ -17,7 +17,7 @@ Cabeça simples que **sozinha** controla o tubo WS2812B de **4 m (200 LEDs)**: r
 >
 > **Tipo de LED:** **WS2812B** (confirmado). Se as cores saírem trocadas (vermelho no lugar de verde), mude `COLOR_ORDER` para `RGB`.
 
-> **Poucos componentes:** sem AMS1117 nem adaptador. O ESP-01S precisa de **3,3 V** (5 V queima o chip, o limite é 3,6 V): quem dá isso é o módulo **S09** que já está na bancada. Os únicos passivos são **3 resistores de 10 kΩ** (divisor do RX do ESP) e **1 capacitor de 220 µF** na saída do S09. Veja [o que se arrisca sem os outros](#sem-resistores-e-capacitores-o-que-se-arrisca).
+> **Poucos componentes:** sem AMS1117 nem adaptador. O ESP-01S precisa de **3,3 V** (5 V queima o chip, o limite é 3,6 V): quem dá isso é o módulo **S09** que já está na bancada. Os únicos passivos são **3 resistores de 10 kΩ** (divisor do RX do ESP). Veja [o que se arrisca sem os outros](#sem-resistores-e-capacitores-o-que-se-arrisca).
 
 Firmware:
 - [firmware/cabeca-tubo-promicro/](../firmware/cabeca-tubo-promicro/)
@@ -34,8 +34,7 @@ Case 3D (STL para imprimir): [26-CASE-CABECA-TUBO.md](26-CASE-CABECA-TUBO.md)
                          ┌──────────────────────── CABEÇA ─────────────────────────┐
  SMPS 5V 10A V+ ─────┬──┼──► VCC Pro Micro                                         │
  (ou USB do Pro Micro)│  │                                                         │
-                      ├──┼──► S09 VIN ── Vout 3,3 V ──┬──► VCC + CH_PD ESP-01S     │
-                      │  │                [220 µF]─────┘                            │
+                      ├──┼──► S09 VIN ── Vout 3,3 V ─────► VCC + CH_PD ESP-01S     │
                       ├──┼──► VCC MAX4466                                          │
                       └──┼──────────────────────────────────────► XLR pino 2 (+5 V) │
                          │                                                         │
@@ -54,7 +53,7 @@ Case 3D (STL para imprimir): [26-CASE-CABECA-TUBO.md](26-CASE-CABECA-TUBO.md)
                                               Tubo WS2812B 4 m (DIN)
 ```
 
-Além dos fios: S09, 3× 10 kΩ e 1× 220 µF.
+Além dos fios: S09 e 3× 10 kΩ.
 
 ## Pinagem
 
@@ -76,7 +75,7 @@ O **S09** é um módulo buck-boost automático (entrada 2,5–15 V, chip B628) c
 |-----|---------|
 | **VIN** | +5 V |
 | **GND** | GND |
-| **Vout+** | VCC e CH_PD (EN) do ESP-01S, mais o **+** do capacitor de 220 µF |
+| **Vout+** | VCC e CH_PD (EN) do ESP-01S |
 
 | Pino ESP-01S | Liga em |
 |--------------|---------|
@@ -87,7 +86,7 @@ O **S09** é um módulo buck-boost automático (entrada 2,5–15 V, chip B628) c
 | **RX** | Meio do divisor: **10 kΩ** vindo do TX (D1) do Pro Micro, e **2× 10 kΩ em série** (20 kΩ) dali até o GND |
 | RST, GPIO0, GPIO2 | Livres (o **ESP-01S** já tem pull-ups internos) |
 
-**220 µF 16 V** entre Vout+ e GND, perto do ESP, com a listra do capacitor no **GND**: segura os picos de ~300 mA do Wi-Fi.
+Sem capacitor extra: o ESP depende só dos capacitores do próprio S09 para os picos de ~300 mA do Wi-Fi. Deixe os fios entre o S09 e o ESP **curtos** (poucos cm). Se o ESP reiniciar sozinho ou a página cair, o primeiro remédio é um capacitor de 100–220 µF entre Vout+ e GND.
 
 O divisor dá 5 V × 20k / 30k ≈ **3,3 V** no RX. Se a página ficar sem estado, confira se TX e RX não estão trocados.
 
@@ -112,7 +111,7 @@ Um terminal no **D7**, o outro no **GND**. Em botão de 4 pernas, use duas perna
 | **AMS1117** | Trocado pelo **S09** | — | Medir 3,3 V no S09 antes de ligar o ESP |
 | **Divisor do RX** | Mantido (10k / 20k) | — | — |
 | **10 kΩ em RST, GPIO0, GPIO2** | Fora | Com ESP-01 antigo (sem "S"), pode não iniciar | Usar **ESP-01S** |
-| **Capacitor do ESP** | **220 µF** na saída do S09 | — | — |
+| **Capacitor do ESP** | Fora | Picos do Wi-Fi podem derrubar a tensão e reiniciar o ESP | Fios curtos entre S09 e ESP. Se reiniciar, pôr 100–220 µF na saída do S09 |
 | **470 Ω no DATA** | Fora | Normalmente funciona. Em cabo longo pode dar piscadas no começo do tubo e, com o tempo, o **primeiro LED pode queimar** (aí o resto do tubo para de receber dados) | Cabo XLR curto (até ~2 m). Se o primeiro LED morrer, cortar esse LED fora e emendar |
 | **1000 µF no 5 V** | Fora | Pico de tensão ao ligar/plugar pode queimar o **primeiro LED** | A fonte SMPS já tem capacitores grandes na saída. **Plugue o XLR antes de ligar a fonte e nunca conecte/desconecte o tubo ligado** |
 
@@ -259,7 +258,6 @@ Respostas do Pro Micro:
 | 1 | **ESP-01S** + gravador USB para ESP-01 (para o upload) |
 | 1 | **S09** buck-boost (ponte no 3,3 V) — já tem |
 | 3 | Resistor **10 kΩ** (divisor do RX) — já tem |
-| 1 | Capacitor **220 µF 16 V** (saída do S09) — já tem |
 | 1 | MAX4466 (ou MAX9814) |
 | 1 | Botão TS-F007 |
 | 1 | XLR 3 pinos macho de painel |

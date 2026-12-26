@@ -78,7 +78,7 @@ Vista de cima (lado do chip), **antena para a direita**, pinos à esquerda:
 | RX | Meio do divisor (10 kΩ do TX0, 2× 10 kΩ ao GND) |
 | GND | GND |
 
-S09 (buck-boost, ponte no 3,3 V): VIN no 5 V, GND, Vout+ no ESP com **220 µF** ao GND. Detalhes em [24-CABECA-TUBO.md](24-CABECA-TUBO.md#esp-01s--s09-33-v).
+S09 (buck-boost, ponte no 3,3 V): VIN no 5 V, GND, Vout+ no VCC e no CH_PD do ESP (fios curtos, sem capacitor). Detalhes em [24-CABECA-TUBO.md](24-CABECA-TUBO.md#esp-01s--s09-33-v).
 
 > A placa não tem serigrafia dos pinos. VCC e GND ficam em **cantos opostos**. Antes de ligar, confira com multímetro (continuidade): o **GND** do ESP-01 tem continuidade com o GND do seu adaptador USB de gravação.
 
