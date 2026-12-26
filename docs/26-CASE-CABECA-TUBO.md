@@ -8,7 +8,7 @@ Ela tem **dois andares**: embaixo fica só a fonte; em cima, numa prateleira de 
 |---------|---------|
 | [`hardware/cabeca-tubo/case_cabeca_tubo.scad`](../hardware/cabeca-tubo/case_cabeca_tubo.scad) | Modelo paramétrico (OpenSCAD) |
 | `hardware/cabeca-tubo/stl/case_base.stl` | Base (caixa com as paredes), já na posição de impressão |
-| `hardware/cabeca-tubo/stl/case_prateleira.stl` | Prateleira do andar de cima, com o berço do Pro Micro |
+| `hardware/cabeca-tubo/stl/case_prateleira.stl` | Prateleira do andar de cima, com os berços do Pro Micro, do ESP-01S, do S09 e do capacitor |
 | `hardware/cabeca-tubo/stl/case_tampa.stl` | Tampa com mic e botão, já virada para imprimir (face de fora na mesa) |
 | `hardware/cabeca-tubo/stl/case_pinos.stl` | 6 pinos de trava (XLR e IEC, com reserva) + 2 linguetas do botão |
 | `hardware/cabeca-tubo/export-stl.sh` | Gera os STL de novo depois de mudar uma medida |
@@ -45,8 +45,9 @@ A ponta direita da prateleira fica aberta: é um **vão de 29 × 82 mm** em cima
 | **XLR macho** | Parede direita, andar de cima, ao lado da IEC (metade do fundo) | Furo Ø 19 com a flange por fora e as orelhas na vertical. **2 pinos de trava** impressos passam pela flange e pela parede e clicam do lado de dentro |
 | **Entrada IEC** | Parede direita, andar de cima (metade da frente) | Recorte 27,3 × 31,1 (orelhas na horizontal) com a flange por fora, logo em cima do vão dos fios e da borneira da fonte. Os dois conectores ficam na mesma parede, com ~25 mm entre o lado da rede e o do 5 V. **2 pinos de trava** (mais compridos) nas orelhas |
 | **Pro Micro** | Prateleira, esquerda | Plataforma estreita e trilhos dos lados. Encaixe o USB na **janela de 11 × 7,5 mm** da parede esquerda e abaixe a outra ponta até a **trava** clicar por cima da placa. Dá para regravar pelo USB sem abrir a caixa |
-| **ESP-01S** (24,8 × 14,3) | Prateleira, ao lado do Pro Micro | **Sem berço e sem adaptador**: fica ligado direto no Pro Micro pelos fios dupont, solto na prateleira. Deixe a antena longe da IEC |
-| **S09** (3,3 V do ESP, ~22 × 17, MEDIR) | Prateleira, à direita do ESP | Solto, preso só pelos fios: VIN no 5 V do Pro Micro, Vout+ no 3V3 e no CH_PD do ESP |
+| **ESP-01S** (24,8 × 14,3) | Prateleira, ao lado do Pro Micro | **Berço** com 4 apoios (fora do chip) e **2 travas** nos lados compridos. Vai virado: chip para baixo, barra 2×4 para cima, e os fios dupont vão direto no Pro Micro. Sem adaptador |
+| **S09** (3,3 V do ESP, ~22 × 17, MEDIR) | Prateleira, à direita | **Berço** com 4 apoios e **2 travas** só nos lados compridos (as bordas curtas têm os furos VIN/Vout). VIN no 5 V do Pro Micro, Vout+ no 3V3 e no CH_PD do ESP |
+| **Capacitor 220 µF 16 V** (Ø 6,3, MEDIR) | Entre o ESP e o S09 | **Presilha em C** de 6 mm, com furo para as pernas. Soldado no Vout+/Vout− do S09 |
 
 ### Pinos de trava
 
@@ -75,7 +76,7 @@ Se preferir comprar pronto: **rebite plástico de pressão** (push rivet) de 3 m
 1. Encaixe o **XLR** e a **IEC** na parede direita com a flange por fora e trave cada um com os 2 pinos.
 2. Desça a **fonte** no andar de baixo, com a borneira virada para a direita, até as 4 linguetas clicarem por cima dela.
 3. Ligue a **rede** (IEC → fonte: L marrom, N azul, terra verde/amarelo) pelo vão da direita, com termorretrátil em tudo. Ligue também os fios de 5 V na borneira e passe eles para cima pelo vão. Fusível de 2 A na gaveta da IEC.
-4. Encaixe o **Pro Micro** na **prateleira**, fora da caixa, e ligue o **ESP-01S** e o **S09** nele com fios dupont.
+4. Encaixe o **Pro Micro** na **prateleira**, fora da caixa, encaixe o **ESP-01S** e o **S09** nos berços (até as travas clicarem) e o **capacitor** na presilha, e faça as ligações deles.
 5. Desça a **prateleira** até as 4 travas clicarem, com o USB do Pro Micro alinhado com a janela da esquerda.
 6. Na **tampa**: aperte o **microfone** até as travas clicarem (cápsula para a grade). Coloque o **botão** no rebaixo e passe a **lingueta** pelos túneis.
 7. Faça as ligações de baixa tensão do [doc 24](24-CABECA-TUBO.md). Deixe **~15 cm de folga** nos fios do mic e do botão, para abrir a tampa e virar ela de lado. Mantenha os fios da rede no vão da direita, longe dos fios de 5 V e do microfone.

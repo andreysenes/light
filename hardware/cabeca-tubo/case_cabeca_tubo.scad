@@ -104,13 +104,20 @@ pm_z = 6;                           // face de baixo da placa acima da prateleir
 pm_usb_over = 1.2;
 usb_win_w = 11; usb_win_h = 7.5;
 
-// ---------------- ESP-01S (sem adaptador e sem berço) ----------------
-// Ligado direto no Pro Micro pelos fios dupont; fica solto na prateleira, ao lado dele.
-// Na montagem (só prévia) aparece deitado com a barra 2×4 para cima.
-esp_x0 = 54; esp_y0 = 50;            // 2,3 = placa (1,0) + chip (1,3) do ESP-01S virado
-
-// S09 (3,3 V do ESP-01S): também solto na prateleira, preso só pelos fios.
-s09_x0 = 62; s09_y0 = 52;
+// ---------------- ESP-01S, S09 e capacitor (berços com travas na prateleira) ----------------
+// Placa genérica: 2 apoios embaixo, paredes curtas nos lados compridos e 2 travas que clicam por cima.
+brd_fit = 0.4;
+// ESP-01S 24,8 × 14,3 virado (chip para baixo, barra 2×4 para cima, fios dupont por cima).
+esp_l = 24.8; esp_w = 14.3; esp_pcb = 1.0;
+esp_x0 = 40; esp_y0 = 50;               // canto da placa (x = largura 14,3, y = comprimento 24,8)
+esp_z = 1.8;                            // face de baixo da placa (o chip de 1,3 fica embaixo, livre)
+// S09 ~22 × 17 (MEDIR): furos nas bordas curtas, então apoios e travas só nos lados compridos.
+s09_l = 22; s09_w = 17; s09_pcb = 1.2;
+s09_x0 = 68; s09_y0 = 52;
+s09_z = 1.0;                            // face de baixo da placa
+// Capacitor 220 µF 16 V (Ø 6,3 × 11, MEDIR) em pé, numa presilha em C, ao lado do S09.
+cap_d = 6.3;
+cap_x = 61.5; cap_y = 62;
 
 // ---------------- Tampa: aba e travas ----------------
 lip_h = 3; lip_t = 1.2; lip_gap = 0.4;
@@ -243,6 +250,7 @@ module prateleira() {
             for (t = stabs) on_wall(t[0], t[1]) trava_prateleira();
             // Pro Micro: berço desenhado com o USB para +x e girado 180° (USB na parede esquerda)
             translate([pm_usb_over + pm_l, pm_y + pm_w, 0]) rotate([0, 0, 180]) pm_berco();
+            bercos_eletronica();
         }
     }
 }
@@ -274,6 +282,47 @@ module pm_berco() {
             translate([1.4, 0, 0]) cube([1.0, hook_w, 0.4]);
         }
     }
+}
+
+// Berço de placa em coordenadas da prateleira (z = 0 na face de cima).
+// L ao longo de x, W ao longo de y; apoios e travas ficam nos lados compridos (y = 0 e y = W).
+module berco_placa(x0, y0, L, W, pcb, z, sup = [[2, 6], [-8, 6]], arm_x = 0.5) {
+    Lf = L + brd_fit; Wf = W + brd_fit;
+    t = 1.2; arm_w = 4; arm_h = z + pcb + 0.2;
+    translate([x0 - brd_fit/2, y0 - brd_fit/2, 0]) {
+        for (sy = [0, 1]) for (sp = sup) {
+            sx = sp[0] < 0 ? Lf + sp[0] : sp[0];
+            // apoio embaixo da borda e parede baixa por fora
+            translate([sx, sy == 0 ? 0 : Wf - 2, -0.5]) cube([sp[1], 2, z + 0.5]);
+            translate([sx, sy == 0 ? -t : Wf, -0.5]) cube([sp[1], t, z + 0.5 + pcb + 0.8]);
+        }
+        // travas no meio dos lados compridos
+        for (sy = [0, 1]) translate([Lf*arm_x - arm_w/2, sy == 0 ? -t : Wf, -0.5]) {
+            cube([arm_w, t, arm_h + 0.5 + 1.0]);
+            translate([0, sy == 0 ? t : 0, arm_h + 0.5]) hull() {
+                cube([arm_w, 0.01, 1.0]);
+                translate([0, sy == 0 ? 0 : -0.6, 0]) cube([arm_w, 0.6, 0.3]);
+            }
+        }
+    }
+}
+
+// Presilha em C do capacitor (abre para a frente, -y): segura por atrito e pelos 2 lábios.
+module cap_presilha() {
+    r = cap_d/2 + 0.2; t = 1.2; h = 6;
+    translate([cap_x, cap_y, -0.5]) difference() {
+        cylinder(r = r + t, h = h + 0.5, $fn = 40);
+        translate([0, 0, 0.5 + 0.8]) cylinder(r = r, h = h + 1, $fn = 40);
+        translate([0, 0, -1]) cylinder(r = r - 1, h = h + 3, $fn = 40);   // furo das pernas
+        translate([-(cap_d*0.75)/2, -r - t - 1, 0.5 + 0.8]) cube([cap_d*0.75, r + t, h + 1]);
+    }
+}
+
+module bercos_eletronica() {
+    // ESP-01S: comprimento ao longo de y → berço girado; apoios longe do chip (centro da placa)
+    translate([esp_x0 + esp_w, esp_y0, 0]) rotate([0, 0, 90]) berco_placa(0, 0, esp_l, esp_w, esp_pcb, esp_z, sup = [[1, 5], [-6, 5]], arm_x = 0.5);
+    berco_placa(s09_x0, s09_y0, s09_l, s09_w, s09_pcb, s09_z, sup = [[3, 5], [-8, 5]], arm_x = 0.5);
+    cap_presilha();
 }
 
 // ================= tampa =================
@@ -404,8 +453,9 @@ module montagem() {
         translate([0, 0, shelf_top]) {
             translate([pm_usb_over + pm_l, pm_y + pm_w, pm_z]) rotate([0, 0, 180]) pro_micro(pinos = false);
             // ESP-01S solto, preso só pelos fios: virado com a barra 2×4 para cima
-            translate([esp_x0, esp_y0, 2.3]) rotate([0, 0, 90]) mirror([0, 0, 1]) esp01();
-            translate([s09_x0, s09_y0, 0]) s09();
+            translate([esp_x0 + esp_w, esp_y0, esp_z + esp_pcb]) rotate([0, 0, 90]) mirror([0, 0, 1]) esp01();
+            translate([s09_x0, s09_y0, s09_z]) s09();
+            translate([cap_x, cap_y, 0.8]) cap_220u();
         }
         translate([in_l + wall + xlr_flange_t, xlr_y, xlr_z]) rotate([0, 90, 0]) xlr_macho_painel();
         translate([in_l + wall + 5.3, iec_y, iec_z]) rotate([0, 90, 0]) rotate([0, 0, 90]) iec_c14_fusivel();

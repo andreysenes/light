@@ -159,11 +159,19 @@ module s09() {
     color("black") translate([12, 7, s09_pcb]) cube([3, 3, 1]);
 }
 
+// ---------------- Capacitor eletrolítico 220 µF 16 V (radial) ----------------
+cap_d = 6.3; cap_h = 11;   // tamanho comum do 220 µF 16 V (MEDIR)
+module cap_220u() {
+    color("#202020") cylinder(d = cap_d, h = cap_h, $fn = 32);
+    color("silver") translate([0, 0, cap_h - 0.3]) cylinder(d = cap_d - 1, h = 0.3, $fn = 32);
+}
+
 // ---------------- Vitrine (prévia de todas as peças) ----------------
 module vitrine() {
     translate([0, 0, 0])      pro_micro();
     translate([45, 0, 0])     esp01();
     translate([45, 20, 0])    s09();
+    translate([75, 25, 0])    cap_220u();
     translate([80, 0, 0])     max4466();
     translate([115, 7, 7])    btn_tsf007();
     translate([150, 10, 0])   rotate([180, 0, 0]) xlr_macho_painel();
