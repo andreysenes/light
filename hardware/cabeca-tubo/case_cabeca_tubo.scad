@@ -104,13 +104,10 @@ pm_z = 6;                           // face de baixo da placa acima da prateleir
 pm_usb_over = 1.2;
 usb_win_w = 11; usb_win_h = 7.5;
 
-// ---------------- Adaptador ESP-01 5 V (na prateleira, berço com travas) ----------------
-// Placa ~26 × 20 (MEDIR). Barra de pinos virada para o fundo; longe da IEC.
-adp_l = 26; adp_w = 20; adp_pcb = 1.6;  // comprimento (Y) × largura (X)
-adp_fit = 0.4;
-adp_x0 = 45;                            // borda esquerda da placa (coordenadas internas)
-adp_y0 = 42;                            // borda da frente da placa
-adp_z = 3;                              // face de baixo da placa acima da prateleira (folga para as soldas)
+// ---------------- ESP-01S (sem adaptador e sem berço) ----------------
+// Ligado direto no Pro Micro pelos fios dupont; fica solto na prateleira, ao lado dele.
+// Na montagem (só prévia) aparece deitado com a barra 2×4 para cima.
+esp_x0 = 54; esp_y0 = 50;            // 2,3 = placa (1,0) + chip (1,3) do ESP-01S virado
 
 // ---------------- Tampa: aba e travas ----------------
 lip_h = 3; lip_t = 1.2; lip_gap = 0.4;
@@ -243,7 +240,6 @@ module prateleira() {
             for (t = stabs) on_wall(t[0], t[1]) trava_prateleira();
             // Pro Micro: berço desenhado com o USB para +x e girado 180° (USB na parede esquerda)
             translate([pm_usb_over + pm_l, pm_y + pm_w, 0]) rotate([0, 0, 180]) pm_berco();
-            adp_berco();
         }
     }
 }
@@ -273,27 +269,6 @@ module pm_berco() {
             cube([1.4, hook_w, 1.2]);
             translate([1.4, 0, 1.2 - 0.01]) cube([1.0, hook_w, 0.01]);
             translate([1.4, 0, 0]) cube([1.0, hook_w, 0.4]);
-        }
-    }
-}
-
-// Berço do adaptador ESP-01 5 V: 4 cantoneiras com degrau (a placa apoia em z = adp_z)
-// e 2 travas nos lados compridos. As bordas curtas ficam livres para a barra de pinos.
-module adp_berco() {
-    L = adp_l + adp_fit; W = adp_w + adp_fit;
-    x0 = adp_x0 - adp_fit/2; y0 = adp_y0 - adp_fit/2;
-    c = 4; t = 1.2;
-    for (cx = [0, 1]) for (cy = [0, 1]) translate([x0 + cx*W, y0 + cy*L, -0.5]) mirror([cx, 0, 0]) mirror([0, cy, 0]) {
-        cube([c, c, adp_z + 0.5]);
-        translate([-t, -t, 0]) cube([c + t, t, adp_z + 0.5 + adp_pcb + 1.5]);
-        translate([-t, -t, 0]) cube([t, c + t, adp_z + 0.5 + adp_pcb + 1.5]);
-    }
-    arm_h = adp_z + adp_pcb + 0.2;
-    for (s = [0, 1]) translate([s == 0 ? x0 - 1.0 : x0 + W, y0 + L/2 - 4, -0.5]) {
-        cube([1.0, 8, arm_h + 0.5 + 1.0]);
-        translate([s == 0 ? 1.0 : 0, 0, arm_h + 0.5]) hull() {
-            cube([0.01, 8, 1.0]);
-            translate([s == 0 ? 0 : -0.6, 0, 0]) cube([0.6, 8, 0.3]);
         }
     }
 }
@@ -425,8 +400,8 @@ module montagem() {
         translate([folga/2, (in_w - smps_W)/2, 0]) smps_5v10a();
         translate([0, 0, shelf_top]) {
             translate([pm_usb_over + pm_l, pm_y + pm_w, pm_z]) rotate([0, 0, 180]) pro_micro(pinos = false);
-            // adaptador: barra de pinos virada para o fundo (+Y)
-            translate([adp_x0, adp_y0 + adp_l, adp_z]) rotate([0, 0, -90]) adaptador_esp01();
+            // ESP-01S solto, preso só pelos fios: virado com a barra 2×4 para cima
+            translate([esp_x0, esp_y0, 2.3]) rotate([0, 0, 90]) mirror([0, 0, 1]) esp01();
         }
         translate([in_l + wall + xlr_flange_t, xlr_y, xlr_z]) rotate([0, 90, 0]) xlr_macho_painel();
         translate([in_l + wall + 5.3, iec_y, iec_z]) rotate([0, 90, 0]) rotate([0, 0, 90]) iec_c14_fusivel();
