@@ -139,7 +139,7 @@ iec_hole_dist = 40; iec_hole_d = 3.2;
 module iec_c14_fusivel() {
     color("dimgray") difference() {
         translate([-iec_fl_l/2, -iec_fl_w/2, -iec_fl_t]) cube([iec_fl_l, iec_fl_w, iec_fl_t]);
-        for (s = [-1, 1]) translate([s*iec_hole_dist/2, 0, -5]) cylinder(d = iec_hole_d, h = 10);
+        for (s = [-1, 1]) translate([s*iec_hole_dist/2, 0, -iec_fl_t - 1]) cylinder(d = iec_hole_d, h = iec_fl_t + 2);
     }
     color("dimgray") translate([-iec_body_l/2, -iec_body_w/2, -iec_fl_t - iec_body_h]) cube([iec_body_l, iec_body_w, iec_body_h]);
 }
@@ -150,21 +150,31 @@ module iec_recorte(esp = 3) {
     }
 }
 
-// ---------------- Módulo AMS1117-3.3 ----------------
-ams_l = 22; ams_w = 11; ams_pcb = 1.6;   // MEDIR (varia por fabricante)
-module ams1117() {
-    color("blue") cube([ams_l, ams_w, ams_pcb]);
-    color("black") translate([7, 2, ams_pcb]) cube([6.5, 7, 1.8]);
+// ---------------- S09 (buck-boost automático, ponte no 3,3 V) ----------------
+// Placa vermelha ~22 × 17 (MEDIR). Furos VIN+/VIN−/EN numa borda curta, Vout+/Vout− na outra.
+s09_l = 22; s09_w = 17; s09_pcb = 1.2; s09_h = 4.5;   // altura com os indutores (MEDIR)
+module s09() {
+    color("red") cube([s09_l, s09_w, s09_pcb]);
+    for (x = [3, 9.5]) color("dimgray") translate([x, s09_w - 6.5, s09_pcb]) cube([5.5, 5.5, s09_h - s09_pcb]);
+    color("black") translate([12, 7, s09_pcb]) cube([3, 3, 1]);
+}
+
+// ---------------- Capacitor eletrolítico 220 µF 16 V (radial) ----------------
+cap_d = 6.3; cap_h = 11;   // tamanho comum do 220 µF 16 V (MEDIR)
+module cap_220u() {
+    color("#202020") cylinder(d = cap_d, h = cap_h, $fn = 32);
+    color("silver") translate([0, 0, cap_h - 0.3]) cylinder(d = cap_d - 1, h = 0.3, $fn = 32);
 }
 
 // ---------------- Vitrine (prévia de todas as peças) ----------------
 module vitrine() {
     translate([0, 0, 0])      pro_micro();
     translate([45, 0, 0])     esp01();
+    translate([45, 20, 0])    s09();
+    translate([75, 25, 0])    cap_220u();
     translate([80, 0, 0])     max4466();
     translate([115, 7, 7])    btn_tsf007();
     translate([150, 10, 0])   rotate([180, 0, 0]) xlr_macho_painel();
-    translate([185, 0, 0])    ams1117();
     translate([0, 35, 0])     smps_5v10a();
     translate([150, 70, 0])   rotate([180, 0, 0]) iec_c14_fusivel();
 }
