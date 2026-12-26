@@ -60,16 +60,38 @@ Pino com cabeça redonda por fora e ponta partida com um dente cônico. Empurre 
 
 Se preferir comprar pronto: **rebite plástico de pressão** (push rivet) de 3 mm também serve.
 
-## Impressão
+## Impressão (PETG transparente, sem suporte)
+
+Todas as peças imprimem **sem suporte**, na posição em que estão nos STL. Conferido no modelo: nenhuma face fica com mais de 45° de balanço. O que sobra são pontes curtas e os dentes das travas (até 1,6 mm).
 
 | | Base | Prateleira | Tampa | Pinos e linguetas |
 |--|------|-----------|-------|-------------------|
-| Material | **PETG** (aguenta o calor da fonte melhor que PLA, e as travas dobram sem quebrar) | PETG | PETG | PETG |
+| Material | **PETG transparente** | PETG transparente | PETG transparente | PETG transparente |
 | Posição | Chão na mesa (como no STL) | Face de baixo na mesa (como no STL) | Face de fora na mesa, travas para cima (como no STL) | Lado chato na mesa (como no STL) |
 | Camada | 0,2 mm | 0,2 mm | 0,2 mm | **0,12 mm** |
-| Paredes | 3 perímetros | 3 perímetros | 3 perímetros | 100 % preenchimento |
-| Preenchimento | 20 % | 20 % | 20 % | — |
-| Suporte | Não precisa (degraus em 45°) | Não precisa | Não precisa | Não precisa |
+| Paredes | 4 perímetros | 3 perímetros | 4 perímetros | 100 % preenchimento |
+| Preenchimento | 15 % giroide | 20 % | 15 % giroide | — |
+| Suporte | **Não** | **Não** | **Não** | **Não** |
+
+O que poderia pedir suporte, e como ficou:
+
+| Ponto | Solução |
+|-------|---------|
+| Degraus da prateleira nas paredes | Já em 45° |
+| Furo do XLR (Ø 19 na parede) | **Furo em gota**: o topo sobe em 45° e termina numa ponte de ~5 mm. A ponta fica escondida atrás da flange do XLR |
+| Recorte da IEC | Ponte reta de 27 mm no topo. O PETG faz essa ponte com o ventilador ligado (veja abaixo) |
+| Janelas das travas, janela do USB e frestas de ventilação | Pontes de 3 a 11 mm |
+| Dentes das linguetas da fonte e das travas | Balanço de 0,6 a 1,6 mm, sai sem suporte |
+| Túneis da lingueta do botão (tampa) | Pontes de 3 mm |
+| Berços do ESP-01S e do S09, presilha do capacitor | Só paredes em pé e dentes de 0,6 mm |
+
+Ajustes para PETG transparente:
+- **Bico 235–245 °C, mesa 75–80 °C.** Sem cola na mesa PEI lisa (o PETG gruda demais); use cola bastão ou PEI texturizada.
+- **Ventilador 30–50 %**, e **100 % nas pontes**. Velocidade de ponte ~25 mm/s.
+- **Velocidade de parede externa ~40 mm/s.** Mais devagar fica mais transparente e com menos fios.
+- **Compensação do pé de elefante** (0,15–0,2 mm) na primeira camada. As travas da base e da prateleira encaixam por baixo.
+- Fios de PETG ("stringing"): retração de 0,8–1,5 mm (direct) ou 4–6 mm (bowden) e secar o filamento (65 °C, 4 h) se estalar.
+- Transparente mostra o preenchimento por dentro. Com 4 perímetros e giroide fica mais uniforme. Para ficar ainda mais limpo, use 100 % de preenchimento na tampa (ela tem só 3 mm).
 
 ## Montagem
 

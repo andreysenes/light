@@ -200,7 +200,15 @@ module dente_fonte() {
 
 module furos_xlr() {
     translate([in_l - 1, xlr_y, xlr_z]) rotate([0, 90, 0]) {
-        cylinder(d = xlr_hole, h = wall + 2);
+        // furo em "gota" (topo em 45° com ponte curta de ~5 mm): imprime sem suporte;
+        // a ponta fica escondida atrás da flange do XLR
+        intersection() {
+            hull() {
+                cylinder(d = xlr_hole, h = wall + 2);
+                rotate([0, 0, 180]) translate([xlr_hole/2*sqrt(2) - 0.01, 0, 0]) rotate([0, 0, 45]) cube([0.01, 0.01, wall + 2]);
+            }
+            translate([-11, -xlr_hole, -1]) cube([11 + xlr_hole, 2*xlr_hole, wall + 4]);
+        }
         for (s = [-1, 1]) translate([s*xlr_pin_dist/2, 0, 0]) cylinder(d = pin_hole, h = wall + 2);
     }
 }
