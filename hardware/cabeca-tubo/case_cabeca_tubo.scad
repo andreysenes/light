@@ -109,6 +109,9 @@ usb_win_w = 11; usb_win_h = 7.5;
 // Na montagem (só prévia) aparece deitado com a barra 2×4 para cima.
 esp_x0 = 54; esp_y0 = 50;            // 2,3 = placa (1,0) + chip (1,3) do ESP-01S virado
 
+// S09 (3,3 V do ESP-01S): também solto na prateleira, preso só pelos fios.
+s09_x0 = 62; s09_y0 = 52;
+
 // ---------------- Tampa: aba e travas ----------------
 lip_h = 3; lip_t = 1.2; lip_gap = 0.4;
 tab_w = 10; tab_t = 1.4; tab_len = 9;      // trava em balanço
@@ -402,6 +405,7 @@ module montagem() {
             translate([pm_usb_over + pm_l, pm_y + pm_w, pm_z]) rotate([0, 0, 180]) pro_micro(pinos = false);
             // ESP-01S solto, preso só pelos fios: virado com a barra 2×4 para cima
             translate([esp_x0, esp_y0, 2.3]) rotate([0, 0, 90]) mirror([0, 0, 1]) esp01();
+            translate([s09_x0, s09_y0, 0]) s09();
         }
         translate([in_l + wall + xlr_flange_t, xlr_y, xlr_z]) rotate([0, 90, 0]) xlr_macho_painel();
         translate([in_l + wall + 5.3, iec_y, iec_z]) rotate([0, 90, 0]) rotate([0, 0, 90]) iec_c14_fusivel();

@@ -150,10 +150,20 @@ module iec_recorte(esp = 3) {
     }
 }
 
+// ---------------- S09 (buck-boost automático, ponte no 3,3 V) ----------------
+// Placa vermelha ~22 × 17 (MEDIR). Furos VIN+/VIN−/EN numa borda curta, Vout+/Vout− na outra.
+s09_l = 22; s09_w = 17; s09_pcb = 1.2; s09_h = 4.5;   // altura com os indutores (MEDIR)
+module s09() {
+    color("red") cube([s09_l, s09_w, s09_pcb]);
+    for (x = [3, 9.5]) color("dimgray") translate([x, s09_w - 6.5, s09_pcb]) cube([5.5, 5.5, s09_h - s09_pcb]);
+    color("black") translate([12, 7, s09_pcb]) cube([3, 3, 1]);
+}
+
 // ---------------- Vitrine (prévia de todas as peças) ----------------
 module vitrine() {
     translate([0, 0, 0])      pro_micro();
     translate([45, 0, 0])     esp01();
+    translate([45, 20, 0])    s09();
     translate([80, 0, 0])     max4466();
     translate([115, 7, 7])    btn_tsf007();
     translate([150, 10, 0])   rotate([180, 0, 0]) xlr_macho_painel();

@@ -46,6 +46,7 @@ A ponta direita da prateleira fica aberta: é um **vão de 29 × 82 mm** em cima
 | **Entrada IEC** | Parede direita, andar de cima (metade da frente) | Recorte 27,3 × 31,1 (orelhas na horizontal) com a flange por fora, logo em cima do vão dos fios e da borneira da fonte. Os dois conectores ficam na mesma parede, com ~25 mm entre o lado da rede e o do 5 V. **2 pinos de trava** (mais compridos) nas orelhas |
 | **Pro Micro** | Prateleira, esquerda | Plataforma estreita e trilhos dos lados. Encaixe o USB na **janela de 11 × 7,5 mm** da parede esquerda e abaixe a outra ponta até a **trava** clicar por cima da placa. Dá para regravar pelo USB sem abrir a caixa |
 | **ESP-01S** (24,8 × 14,3) | Prateleira, ao lado do Pro Micro | **Sem berço e sem adaptador**: fica ligado direto no Pro Micro pelos fios dupont, solto na prateleira. Deixe a antena longe da IEC |
+| **S09** (3,3 V do ESP, ~22 × 17, MEDIR) | Prateleira, à direita do ESP | Solto, preso só pelos fios: VIN no 5 V do Pro Micro, Vout+ no 3V3 e no CH_PD do ESP |
 
 ### Pinos de trava
 
@@ -74,7 +75,7 @@ Se preferir comprar pronto: **rebite plástico de pressão** (push rivet) de 3 m
 1. Encaixe o **XLR** e a **IEC** na parede direita com a flange por fora e trave cada um com os 2 pinos.
 2. Desça a **fonte** no andar de baixo, com a borneira virada para a direita, até as 4 linguetas clicarem por cima dela.
 3. Ligue a **rede** (IEC → fonte: L marrom, N azul, terra verde/amarelo) pelo vão da direita, com termorretrátil em tudo. Ligue também os fios de 5 V na borneira e passe eles para cima pelo vão. Fusível de 2 A na gaveta da IEC.
-4. Encaixe o **Pro Micro** na **prateleira**, fora da caixa, e ligue o **ESP-01S** nele com fios dupont.
+4. Encaixe o **Pro Micro** na **prateleira**, fora da caixa, e ligue o **ESP-01S** e o **S09** nele com fios dupont.
 5. Desça a **prateleira** até as 4 travas clicarem, com o USB do Pro Micro alinhado com a janela da esquerda.
 6. Na **tampa**: aperte o **microfone** até as travas clicarem (cápsula para a grade). Coloque o **botão** no rebaixo e passe a **lingueta** pelos túneis.
 7. Faça as ligações de baixa tensão do [doc 24](24-CABECA-TUBO.md). Deixe **~15 cm de folga** nos fios do mic e do botão, para abrir a tampa e virar ela de lado. Mantenha os fios da rede no vão da direita, longe dos fios de 5 V e do microfone.
