@@ -129,7 +129,6 @@ module base() {
             ventilacao_lateral();
             for (t = tabs) on_wall(t[0], t[1]) janela_trava();
         }
-        texto_frente();
     }
 }
 
@@ -213,11 +212,6 @@ module adp_berco() {
     }
 }
 
-module texto_frente() {
-    translate([wall + xlr_x, 0.6, floor_t + xlr_z - 15]) rotate([90, 0, 0])
-        linear_extrude(1) text("5V PIXEL - NAO E AUDIO", size = 2.8, halign = "center", font = "Liberation Sans:style=Bold");
-}
-
 // ================= tampa =================
 // Desenhada na posição de uso: z = 0 é a face de baixo da tampa, as coisas penduradas vão para z negativo.
 // coordenadas internas (x, y) → tampa: translate([wall + x, wall + y])
@@ -259,7 +253,6 @@ module tampa() {
             translate([-btn_fit/2, -btn_fit/2, -1]) cube([btn_fit, btn_fit, 1 + lid_t - lid_skin]);
             cylinder(d = btn_dome_hole, h = lid_t + 1);
         }
-        texto_tampa();
     }
 }
 
@@ -316,12 +309,6 @@ module snap_arm(w, len) {
             translate([0, 0, 0]) cube([w, 0.01, 0.01]);                      // chanfro embaixo: entra clicando
         }
     }
-}
-
-module texto_tampa() {
-    for (t = [[mic_x, mic_y - 10, "MIC"], [btn_x, btn_y - 10, "MODO"]])
-        translate([wall + t[0], wall + t[1], lid_t - 0.6]) linear_extrude(1)
-            mirror([0, 1, 0]) mirror([0, 1, 0]) text(t[2], size = 3.2, halign = "center", valign = "center", font = "Liberation Sans:style=Bold");
 }
 
 // ================= pinos de trava (XLR e IEC) =================
