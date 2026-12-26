@@ -2,7 +2,7 @@
 
 Caixa impressa para a [cabeça do tubo](24-CABECA-TUBO.md), **toda sem parafuso**: as peças ficam presas por encaixes, travas e pinos impressos. As medidas das peças estão em [25-CABECA-TUBO-PINAGEM-CASE.md](25-CABECA-TUBO-PINAGEM-CASE.md).
 
-Ela tem **dois andares**: embaixo fica só a fonte; em cima, numa prateleira de encaixe, ficam o Pro Micro, o adaptador ESP-01 5 V, o XLR e a entrada IEC. O microfone e o botão ficam na tampa. Assim a caixa ocupa menos espaço na mesa.
+Ela tem **dois andares**: embaixo fica só a fonte; em cima, numa prateleira de encaixe, ficam o Pro Micro e o adaptador ESP-01 5 V. O XLR e a entrada IEC ficam lado a lado na parede direita. O microfone e o botão ficam na tampa. Assim a caixa ocupa menos espaço na mesa.
 
 | Arquivo | O que é |
 |---------|---------|
@@ -42,8 +42,8 @@ A ponta direita da prateleira fica aberta: é um **vão de 29 × 82 mm** em cima
 | **Tampa** | Em cima | Aba que entra por dentro das paredes + **5 travas** (2 na frente, 2 no fundo, 1 na esquerda) que clicam em janelas das paredes. A parede direita não tem trava porque a IEC ocupa o meio dela. Para abrir, empurre o dente de cada trava pela janela e levante |
 | **Microfone** | Tampa, frente esquerda | A cápsula entra num rebaixo com grade de 7 furos Ø 1,5. A placa encosta em 4 batentes e **2 travas** seguram ela pelos lados compridos. Os pinos VCC/GND/OUT ficam livres |
 | **Botão** | Tampa, ao lado do mic | O corpo entra num rebaixo de 7,4 × 7,4 (a tampa fica com 1,2 mm ali, e o domo sobressai ~0,6 mm). Uma **lingueta impressa** desliza por 2 túneis por baixo do botão e empurra ele contra a tampa. Ela tem 3,2 mm de largura e passa entre as pernas |
-| **XLR macho** | Frente, andar de cima, no meio | Furo Ø 19 com a flange por fora. **2 pinos de trava** impressos passam pela flange e pela parede e clicam do lado de dentro |
-| **Entrada IEC** | Parede direita, andar de cima | Recorte 27,3 × 31,1 (orelhas na horizontal) com a flange por fora, logo em cima do vão dos fios e da borneira da fonte. **2 pinos de trava** (mais compridos) nas orelhas |
+| **XLR macho** | Parede direita, andar de cima, ao lado da IEC (metade do fundo) | Furo Ø 19 com a flange por fora e as orelhas na vertical. **2 pinos de trava** impressos passam pela flange e pela parede e clicam do lado de dentro |
+| **Entrada IEC** | Parede direita, andar de cima (metade da frente) | Recorte 27,3 × 31,1 (orelhas na horizontal) com a flange por fora, logo em cima do vão dos fios e da borneira da fonte. Os dois conectores ficam na mesma parede, com ~25 mm entre o lado da rede e o do 5 V. **2 pinos de trava** (mais compridos) nas orelhas |
 | **Pro Micro** | Prateleira, esquerda | Plataforma estreita e trilhos dos lados. Encaixe o USB na **janela de 11 × 7,5 mm** da parede esquerda e abaixe a outra ponta até a **trava** clicar por cima da placa. Dá para regravar pelo USB sem abrir a caixa |
 | **Adaptador ESP-01 5 V** (com o ESP-01S) | Prateleira, no meio, perto do fundo | **Berço** com 4 cantoneiras (a placa apoia a 3 mm da prateleira, com folga para as soldas) e **2 travas** nos lados compridos. A barra de 4 pinos fica virada para o fundo. Fica longe da IEC, com a prateleira entre ele e a fonte |
 
@@ -71,7 +71,7 @@ Se preferir comprar pronto: **rebite plástico de pressão** (push rivet) de 3 m
 
 ## Montagem
 
-1. Encaixe o **XLR** (frente) e a **IEC** (direita) com a flange por fora e trave cada um com os 2 pinos.
+1. Encaixe o **XLR** e a **IEC** na parede direita com a flange por fora e trave cada um com os 2 pinos.
 2. Desça a **fonte** no andar de baixo, com a borneira virada para a direita, até as 4 linguetas clicarem por cima dela.
 3. Ligue a **rede** (IEC → fonte: L marrom, N azul, terra verde/amarelo) pelo vão da direita, com termorretrátil em tudo. Ligue também os fios de 5 V na borneira e passe eles para cima pelo vão. Fusível de 2 A na gaveta da IEC.
 4. Encaixe o **Pro Micro** e o **adaptador ESP-01 5 V** (já com o ESP-01S) na **prateleira**, fora da caixa.

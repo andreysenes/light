@@ -7,7 +7,7 @@
 //   - prateleira presa por 4 travas que clicam em janelas das paredes da frente e do fundo
 //   - tampa presa por 5 travas que clicam em janelas das paredes
 //   - microfone e botão na tampa, presos por travas
-//   - XLR e entrada IEC presos com pinos de trava impressos (PART="pinos")
+//   - XLR e entrada IEC lado a lado na parede direita, presos com pinos de trava impressos (PART="pinos")
 //   - Pro Micro com trava e USB na janela da esquerda; adaptador ESP-01 5 V num berço com travas
 // A ponta direita da prateleira fica aberta (vão de 29 mm) por cima da borneira da fonte:
 // os fios da IEC descem e os do 5 V sobem por ali.
@@ -67,8 +67,9 @@ stab_tooth_top = 8;                         // topo do dente acima da face de ci
 stab_tooth_len = 2;                         // chanfro do dente
 stabs = [[0, 20], [0, 80], [1, 20], [1, 80]];  // [lado, x]
 
-// ---------------- Painel frontal (andar de cima): XLR ----------------
-xlr_x = 75; xlr_z = shelf_top + 20;
+// ---------------- Parede direita (andar de cima): XLR, ao lado da IEC ----------------
+// Orelhas na vertical (flange 20 de largura) para caber ao lado da IEC.
+xlr_y = 65; xlr_z = shelf_top + 18;
 xlr_hole = 19.0;                    // corpo Ø 18,0 + folga
 xlr_pin_dist = 27;                  // ≈ (foto) — MEDIR
 xlr_flange_t = 2.3;
@@ -76,7 +77,8 @@ pin_hole = 3.2;                     // furo dos pinos de trava na parede
 
 // ---------------- Parede direita (andar de cima): IEC ----------------
 // Fica em cima do vão dos fios, perto da borneira: o fio da rede desce direto.
-iec_y = in_w/2; iec_z = shelf_top + 19;
+// IEC na metade da frente, XLR na metade do fundo (rede e 5 V ficam separados ~25 mm).
+iec_y = 27.5; iec_z = shelf_top + 19;
 iec_cut_y = 27.3;                   // 26,7 + 0,6 (eixo das orelhas, horizontal)
 iec_cut_z = 31.1;                   // 30,5 + 0,6
 iec_pin_dist = 40;                  // ≈ (foto) — MEDIR
@@ -145,7 +147,7 @@ module base() {
             at_in() { guias_fonte(); degraus_prateleira(); for (x = hold_x) for (s = [0, 1]) on_wall(s, x) dente_fonte(); }
         }
         at_in() {
-            furos_frente();
+            furos_xlr();
             furos_direita();
             usb_janela();
             ventilacao();
@@ -189,8 +191,8 @@ module dente_fonte() {
     }
 }
 
-module furos_frente() {
-    translate([xlr_x, -wall - 1, xlr_z]) rotate([-90, 0, 0]) {
+module furos_xlr() {
+    translate([in_l - 1, xlr_y, xlr_z]) rotate([0, 90, 0]) {
         cylinder(d = xlr_hole, h = wall + 2);
         for (s = [-1, 1]) translate([s*xlr_pin_dist/2, 0, 0]) cylinder(d = pin_hole, h = wall + 2);
     }
@@ -426,7 +428,7 @@ module montagem() {
             // adaptador: barra de pinos virada para o fundo (+Y)
             translate([adp_x0, adp_y0 + adp_l, adp_z]) rotate([0, 0, -90]) adaptador_esp01();
         }
-        translate([xlr_x, -wall - xlr_flange_t, xlr_z]) rotate([90, 0, 0]) xlr_macho_painel();
+        translate([in_l + wall + xlr_flange_t, xlr_y, xlr_z]) rotate([0, 90, 0]) xlr_macho_painel();
         translate([in_l + wall + 5.3, iec_y, iec_z]) rotate([0, 90, 0]) rotate([0, 0, 90]) iec_c14_fusivel();
         // mic e botão pendurados na tampa
         translate([0, 0, in_h]) {
