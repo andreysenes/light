@@ -45,7 +45,7 @@ A ponta direita da prateleira fica aberta: é um **vão de 29 × 82 mm** em cima
 | **XLR macho** | Parede direita, andar de cima, ao lado da IEC (metade do fundo) | Furo Ø 19 com a flange por fora e as orelhas na vertical. **2 pinos de trava** impressos passam pela flange e pela parede e clicam do lado de dentro |
 | **Entrada IEC** | Parede direita, andar de cima (metade da frente) | Recorte 27,3 × 31,1 (orelhas na horizontal) com a flange por fora, logo em cima do vão dos fios e da borneira da fonte. Os dois conectores ficam na mesma parede, com ~25 mm entre o lado da rede e o do 5 V. **2 pinos de trava** (mais compridos) nas orelhas |
 | **Pro Micro** | Prateleira, esquerda | Plataforma estreita e trilhos dos lados. Encaixe o USB na **janela de 11 × 7,5 mm** da parede esquerda e abaixe a outra ponta até a **trava** clicar por cima da placa. Dá para regravar pelo USB sem abrir a caixa |
-| **Adaptador ESP-01 5 V** (com o ESP-01S) | Prateleira, no meio, perto do fundo | **Berço** com 4 cantoneiras (a placa apoia a 3 mm da prateleira, com folga para as soldas) e **2 travas** nos lados compridos. A barra de 4 pinos fica virada para o fundo. Fica longe da IEC, com a prateleira entre ele e a fonte. Com o ESP-01S em pé no soquete (~32 mm), sobram ~2,6 mm até a tampa: meça o seu |
+| **Adaptador ESP-01 5 V** (com o ESP-01S) | Prateleira, no meio, perto do fundo | **Berço** com 4 cantoneiras (a placa apoia a 3 mm da prateleira, com folga para as soldas) e **2 travas** nos lados compridos. A barra de 4 pinos fica virada para o fundo. Fica longe da IEC, com a prateleira entre ele e a fonte. O ESP-01S (24,8 × 14,3) fica deitado por cima do adaptador, encaixado no soquete: ~15 mm de altura no total, ~20 mm abaixo da tampa |
 
 ### Pinos de trava
 

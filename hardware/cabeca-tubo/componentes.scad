@@ -152,9 +152,9 @@ module iec_recorte(esp = 3) {
 
 // ---------------- Adaptador ESP-01 5 V (regulador + conversor de nível) ----------------
 // Placa pronta com soquete 2x4 em cima e barra de 4 pinos (VCC/GND/TX/RX) numa borda curta.
-// Medidas aproximadas (MEDIR a peça real): ~26 × 20 mm; altura total com o ESP-01S ~20 mm.
+// Medidas aproximadas (MEDIR a peça real): ~26 × 20 mm; altura total com o ESP-01S deitado ~15 mm.
 adp_l = 26; adp_w = 20; adp_pcb = 1.6;
-adp_total_h = 32.4;                     // da face de baixo da placa até o topo do ESP-01S em pé no soquete (≈, MEDIR)
+adp_total_h = adp_pcb + 8.5 + 2.5 + 1.0 + 1.3;   // ≈ 14,9: placa + soquete + header do ESP + placa e chips do ESP-01S (MEDIR)
 adp_sock_l = 2*2.54 + 0.5; adp_sock_w = 4*2.54 + 0.5; adp_sock_h = 8.5;
 module adaptador_esp01(com_esp = true) {
     color("darkblue") cube([adp_l, adp_w, adp_pcb]);
@@ -165,9 +165,10 @@ module adaptador_esp01(com_esp = true) {
     // barra de 4 pinos na borda x = 0, deitada para fora
     for (i = [0:3]) color("gold") translate([-6, (adp_w - 3*2.54)/2 + i*2.54 - 0.32, adp_pcb + 1]) cube([7, 0.64, 0.64]);
     color("black") translate([-2.5, (adp_w - 4*2.54)/2, adp_pcb]) cube([2.5, 4*2.54, 2.5]);
-    // ESP-01S em pé no soquete (ocupa até adp_total_h), antena para cima
-    if (com_esp) translate([adp_l - 3 - adp_sock_l/2 + 0.5, (adp_w - 14.3)/2, adp_pcb + adp_sock_h - 2.5]) rotate([0, -90, 0])
-        translate([0, 0, 0]) color("black") cube([24.8, 14.3, 1.0]);
+    // ESP-01S (24,8 × 14,3) deitado por cima do adaptador: os pinos dele descem no soquete
+    // e a placa fica paralela, com a antena por cima da ponta da barra de pinos
+    if (com_esp) translate([adp_l - 3 - adp_sock_l/2 + 0.8 + pitch, (adp_w - esp_w)/2, adp_pcb + adp_sock_h + esp_hdr_h])
+        mirror([1, 0, 0]) esp01();
 }
 
 // ---------------- Vitrine (prévia de todas as peças) ----------------
