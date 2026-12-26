@@ -86,7 +86,7 @@ O que poderia pedir suporte, e como ficou:
 | Berços do ESP-01S e do S09, presilha do capacitor | Só paredes em pé e dentes de 0,6 mm |
 
 Ajustes para PETG transparente:
-- **Bico 235–245 °C, mesa 75–80 °C.** Sem cola na mesa PEI lisa (o PETG gruda demais); use cola bastão ou PEI texturizada.
+- **Bico 235–245 °C, mesa 75–80 °C.** Em PEI lisa, passe cola bastão antes (o PETG gruda demais e pode arrancar o PEI), ou use PEI texturizada.
 - **Ventilador 30–50 %**, e **100 % nas pontes**. Velocidade de ponte ~25 mm/s.
 - **Velocidade de parede externa ~40 mm/s.** Mais devagar fica mais transparente e com menos fios.
 - **Compensação do pé de elefante** (0,15–0,2 mm) na primeira camada. As travas da base e da prateleira encaixam por baixo.
