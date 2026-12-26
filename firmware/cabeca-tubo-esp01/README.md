@@ -16,3 +16,7 @@ Wi-Fi + página web que controla o tubo. Repassa os comandos ao Pro Micro pela U
 3. Se a rede de casa não conectar em 15 s, volta ao **Light-Tubo**.
 
 Não use `Serial.print` para debug: a Serial é o fio que vai ao Pro Micro.
+
+## Um fio só (`ESP_ONE_WAY 1`, padrão)
+
+Só o **TX do ESP** vai ao **RX (D0)** do Pro Micro; o RX do ESP fica solto. Cada comando sai com sequência e checksum, repetido 6 vezes. A página não mostra o nível do microfone nem o que foi mudado pelo botão. Com o fio de volta (e divisor), use `ESP_ONE_WAY 0` aqui e no Pro Micro.

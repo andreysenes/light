@@ -50,7 +50,7 @@ Vista de cima (componentes para cima), **USB à direita**:
 | **D5** | cima, 5º | XLR pino 3 (DATA), fio direto | verde |
 | **GND** | cima, 9º (ou 10º) | GND comum | preto |
 | **RX1 (D0)** | cima, 11º | TX do ESP-01 | amarelo |
-| **TX0 (D1)** | cima, 12º (junto do USB) | 10 kΩ → RX do ESP-01S (2× 10 kΩ do RX ao GND) | laranja |
+| **TX0 (D1)** | cima, 12º (junto do USB) | **não ligar** (ESP só por um fio) | laranja |
 | **A0** | baixo, 5º | OUT do MAX4466 | azul |
 | **VCC** | baixo, 9º | +5 V da fonte | vermelho |
 
@@ -75,7 +75,7 @@ Vista de cima (lado do chip), **antena para a direita**, pinos à esquerda:
 | VCC | Vout+ do S09 (3,3 V) |
 | EN / CH_PD | Vout+ do S09 (3,3 V) |
 | TX | Pro Micro RX1 |
-| RX | Meio do divisor (10 kΩ do TX0, 2× 10 kΩ ao GND) |
+| RX | não ligar |
 | GND | GND |
 
 S09 (buck-boost, ponte no 3,3 V): VIN no 5 V, GND, Vout+ no VCC e no CH_PD do ESP (fios curtos, sem capacitor). Detalhes em [24-CABECA-TUBO.md](24-CABECA-TUBO.md#esp-01s--s09-33-v).

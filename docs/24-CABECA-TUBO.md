@@ -17,7 +17,7 @@ Cabeça simples que **sozinha** controla o tubo WS2812B de **4 m (200 LEDs)**: r
 >
 > **Tipo de LED:** **WS2812B** (confirmado). Se as cores saírem trocadas (vermelho no lugar de verde), mude `COLOR_ORDER` para `RGB`.
 
-> **Poucos componentes:** sem AMS1117 nem adaptador. O ESP-01S precisa de **3,3 V** (5 V queima o chip, o limite é 3,6 V): quem dá isso é o módulo **S09** que já está na bancada. Os únicos passivos são **3 resistores de 10 kΩ** (divisor do RX do ESP). Veja [o que se arrisca sem os outros](#sem-resistores-e-capacitores-o-que-se-arrisca).
+> **Sem passivos:** sem AMS1117, adaptador, resistores ou capacitores. O ESP-01S precisa de **3,3 V** (5 V queima o chip, o limite é 3,6 V): quem dá isso é o módulo **S09** que já está na bancada. O ESP fala com o Pro Micro por **um fio só** (TX do ESP → RX do Pro Micro), então não há divisor. Veja [o que se arrisca](#sem-resistores-e-capacitores-o-que-se-arrisca) e [o que a página perde com um fio](#um-fio-só-o-que-muda).
 
 Firmware:
 - [firmware/cabeca-tubo-promicro/](../firmware/cabeca-tubo-promicro/)
@@ -40,8 +40,7 @@ Case 3D (STL para imprimir): [26-CASE-CABECA-TUBO.md](26-CASE-CABECA-TUBO.md)
                          │                                                         │
                          │  Pro Micro                                              │
                          │   D5 ────────────────────────────────► XLR pino 3 (DATA)│
-                         │   TX (D1) ──[10k]──┬──► RX ESP-01S                       │
-                         │                    └─[10k]─[10k]── GND  (5 V → 3,3 V)    │
+                         │   TX (D1)   (sem ligação)                               │
                          │   RX (D0) ◄───────────── TX ESP-01S                     │
                          │   A0 ◄─────────────────── OUT MAX4466                   │
                          │   D7 ──── botão ──── GND                                │
@@ -53,7 +52,7 @@ Case 3D (STL para imprimir): [26-CASE-CABECA-TUBO.md](26-CASE-CABECA-TUBO.md)
                                               Tubo WS2812B 4 m (DIN)
 ```
 
-Além dos fios: S09 e 3× 10 kΩ.
+Além dos fios: só o S09.
 
 ## Pinagem
 
@@ -62,7 +61,7 @@ Além dos fios: S09 e 3× 10 kΩ.
 | **VCC** | +5 V | Com fonte externa: entrar aqui, **não** no RAW |
 | **GND** | GND comum | Fonte, S09, ESP, mic, XLR pino 1 |
 | **D5** | XLR pino 3 | DATA do tubo, fio direto |
-| **D1 / TX** | ESP-01S **RX** pelo divisor 10k / 20k | Baixa os 5 V para ~3,3 V |
+| **D1 / TX** | **Nada** | Não ligar no RX do ESP: os 5 V podem danificar o ESP |
 | **D0 / RX** | ESP-01S **TX** | Direto (3,3 V é lido como nível alto) |
 | **A0** | MAX4466 **OUT** | |
 | **D7** | Botão (outro lado no GND) | Pull-up interno |
@@ -83,12 +82,21 @@ O **S09** é um módulo buck-boost automático (entrada 2,5–15 V, chip B628) c
 | **EN / CH_PD** | Vout+ do S09 (3,3 V) |
 | **GND** | GND |
 | **TX** | Pro Micro RX (D0), direto |
-| **RX** | Meio do divisor: **10 kΩ** vindo do TX (D1) do Pro Micro, e **2× 10 kΩ em série** (20 kΩ) dali até o GND |
+| **RX** | **Nada** (solto) |
 | RST, GPIO0, GPIO2 | Livres (o **ESP-01S** já tem pull-ups internos) |
 
 Sem capacitor extra: o ESP depende só dos capacitores do próprio S09 para os picos de ~300 mA do Wi-Fi. Deixe os fios entre o S09 e o ESP **curtos** (poucos cm). Se o ESP reiniciar sozinho ou a página cair, o primeiro remédio é um capacitor de 100–220 µF entre Vout+ e GND.
 
-O divisor dá 5 V × 20k / 30k ≈ **3,3 V** no RX. Se a página ficar sem estado, confira se TX e RX não estão trocados.
+**Não ligue o TX (D1) do Pro Micro direto no RX do ESP.** O sinal é de 5 V e o pino do ESP é de 3,3 V: pode funcionar por um tempo e queimar o ESP. Se um dia quiser a página com estado real, ligue esse fio **com** o divisor (10 kΩ do D1 ao RX, 2× 10 kΩ do RX ao GND) e mude `ESP_ONE_WAY` para `0` nos dois firmwares.
+
+#### Um fio só: o que muda
+
+| Funciona | Não aparece na página |
+|----------|------------------------|
+| Todos os controles da página (liga/desliga, padrões, brilho, cor, velocidade, sensibilidade, auto) | **Nível do microfone** (a barra some) |
+| A configuração fica salva no Pro Micro e no ESP | Mudanças feitas pelo **botão** da cabeça (a página continua mostrando o que foi escolhido nela) |
+
+Como o ESP não ouve o Pro Micro, cada comando vai com número de sequência e checksum e é **repetido 6 vezes** em ~40 ms; o Pro Micro usa só a primeira cópia que chega inteira. O Pro Micro roda a 50 quadros/s nesse modo para ter tempo livre entre as atualizações do tubo. Se a página e o tubo ficarem diferentes (depois de usar o botão), é só tocar de novo no controle na página.
 
 ### Microfone MAX4466
 
@@ -109,13 +117,13 @@ Um terminal no **D7**, o outro no **GND**. Em botão de 4 pernas, use duas perna
 | Peça | Situação | O que pode acontecer | Como reduzir o risco |
 |------|----------|----------------------|----------------------|
 | **AMS1117** | Trocado pelo **S09** | — | Medir 3,3 V no S09 antes de ligar o ESP |
-| **Divisor do RX** | Mantido (10k / 20k) | — | — |
+| **Divisor do RX** | Fora, junto com o fio | Sem fio no RX, nenhum | Não ligar D1 direto no RX do ESP |
 | **10 kΩ em RST, GPIO0, GPIO2** | Fora | Com ESP-01 antigo (sem "S"), pode não iniciar | Usar **ESP-01S** |
 | **Capacitor do ESP** | Fora | Picos do Wi-Fi podem derrubar a tensão e reiniciar o ESP | Fios curtos entre S09 e ESP. Se reiniciar, pôr 100–220 µF na saída do S09 |
 | **470 Ω no DATA** | Fora | Normalmente funciona. Em cabo longo pode dar piscadas no começo do tubo e, com o tempo, o **primeiro LED pode queimar** (aí o resto do tubo para de receber dados) | Cabo XLR curto (até ~2 m). Se o primeiro LED morrer, cortar esse LED fora e emendar |
 | **1000 µF no 5 V** | Fora | Pico de tensão ao ligar/plugar pode queimar o **primeiro LED** | A fonte SMPS já tem capacitores grandes na saída. **Plugue o XLR antes de ligar a fonte e nunca conecte/desconecte o tubo ligado** |
 
-Resumo: o ESP está protegido (3,3 V do S09 e RX pelo divisor). O risco que sobra é o **primeiro LED do tubo**, sem o resistor de 470 Ω e o capacitor de 1000 µF.
+Resumo: o ESP está protegido (3,3 V do S09 e RX sem ligação). O risco que sobra é o **primeiro LED do tubo**, sem o resistor de 470 Ω e o capacitor de 1000 µF.
 
 ## Alimentação (importante)
 
@@ -244,11 +252,13 @@ UART **115200**, texto, uma linha por comando. O mesmo vale pelo **USB** do Pro 
 | `a0` / `a1` | Auto desligado / ligado |
 | `?` | Pede o estado |
 
-Respostas do Pro Micro:
+**Com um fio (`ESP_ONE_WAY 1`, padrão):** o ESP manda `@<seq 2 dígitos><comando>*<hh>`, onde `hh` é o XOR em hexadecimal dos caracteres entre `@` e `*` (ex.: `@07b120*5A`). Cada linha é repetida 6 vezes a cada 7 ms; o Pro Micro ignora linhas com checksum errado e repetições do mesmo `seq`. O Pro Micro não responde.
+
+**Com dois fios (`ESP_ONE_WAY 0`).** Respostas do Pro Micro:
 - `S on,modo,brilho,cor,sat,vel,sens,auto,qtdPadrões` a cada mudança e a cada 2 s.
 - `L<0-255>` nível do microfone, 10× por segundo.
 
-**Controle de fluxo:** enquanto o Pro Micro envia os 200 LEDs (~6 ms) as interrupções ficam desligadas e a UART perderia bytes. Por isso ele manda `>` logo depois de cada atualização (a cada ~40 ms) e escuta por 4 ms; o ESP-01 só transmite ao receber `>`. Linhas que começam com `#` são informativas (ex.: `#IP 192.168.1.50`).
+**Controle de fluxo (dois fios):** enquanto o Pro Micro envia os 200 LEDs (~6 ms) as interrupções ficam desligadas e a UART perderia bytes. Por isso ele manda `>` logo depois de cada atualização (a cada ~40 ms) e escuta por 4 ms; o ESP-01 só transmite ao receber `>`. Linhas que começam com `#` são informativas (ex.: `#IP 192.168.1.50`).
 
 ## Lista de material
 
@@ -257,7 +267,6 @@ Respostas do Pro Micro:
 | 1 | Pro Micro 5 V / 16 MHz |
 | 1 | **ESP-01S** + gravador USB para ESP-01 (para o upload) |
 | 1 | **S09** buck-boost (ponte no 3,3 V) — já tem |
-| 3 | Resistor **10 kΩ** (divisor do RX) — já tem |
 | 1 | MAX4466 (ou MAX9814) |
 | 1 | Botão TS-F007 |
 | 1 | XLR 3 pinos macho de painel |

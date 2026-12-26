@@ -9,8 +9,11 @@
  *  - Rede e senha podem ser trocadas pela própria página (seção Wi-Fi).
  *
  * Protocolo com o Pro Micro: docs/24-CABECA-TUBO.md
- *  - O Pro Micro manda '>' quando pode receber; só então enviamos comandos.
- *  - O Pro Micro manda "S ..." (estado) e "L<n>" (nível do microfone).
+ *  - ESP_ONE_WAY 1 (padrão): só o fio TX do ESP → RX do Pro Micro. Cada
+ *    comando vai com moldura e checksum e é repetido; a página mostra o
+ *    estado que o próprio ESP guarda (botão da cabeça não aparece nela).
+ *  - ESP_ONE_WAY 0: dois fios. O Pro Micro manda '>' quando pode receber,
+ *    "S ..." (estado) e "L<n>" (nível do microfone).
  *
  * Placa: "Generic ESP8266 Module", Flash 1MB (FS: none), upload a 115200.
  * IMPORTANTE: nada de Serial.print de debug — a Serial é o fio do Pro Micro.
@@ -30,6 +33,12 @@ const char* AP_PASS   = "luz12345";     // mínimo 8 caracteres
 const char* HOSTNAME  = "light";
 const uint32_t STA_TIMEOUT_MS = 15000;
 
+// Igual ao ESP_ONE_WAY do firmware do Pro Micro.
+#define ESP_ONE_WAY 1
+#define ONE_WAY_REPEATS  6     // cada comando é enviado 6 vezes...
+#define ONE_WAY_GAP_MS   7     // ...com 7 ms entre envios (fora de fase com os 20 ms do Pro Micro)
+#define MODE_COUNT       10
+
 ESP8266WebServer server(80);
 
 // ---------------------------------------------------------------------------
@@ -43,8 +52,21 @@ struct WifiCreds {
 #define CREDS_MAGIC 0x5C
 WifiCreds creds;
 
+// Estado que o ESP guarda (modo de um fio: ele não recebe o estado do Pro Micro)
+struct LocalState {
+  uint8_t magic, on, mode, bri, hue, sat, speed, sens, autoCycle;
+};
+#define STATE_MAGIC 0x3D
+#define STATE_ADDR  sizeof(WifiCreds)
+LocalState st = { STATE_MAGIC, 1, 3, 160, 160, 255, 100, 128, 0 };  // = padrão do Pro Micro
+bool stDirty = false;
+uint32_t stChangedMs = 0;
+
 void loadCreds() {
-  EEPROM.begin(sizeof(WifiCreds));
+  EEPROM.begin(sizeof(WifiCreds) + sizeof(LocalState));
+  LocalState s;
+  EEPROM.get(STATE_ADDR, s);
+  if (s.magic == STATE_MAGIC && s.mode < MODE_COUNT) st = s;
   EEPROM.get(0, creds);
   if (creds.magic != CREDS_MAGIC) {
     memset(&creds, 0, sizeof(creds));
@@ -70,7 +92,86 @@ String lastStatus = "";      // "1,3,160,160,255,100,128,0,10"
 uint8_t micLevel = 0;
 bool apMode = false;
 
+String stateCsv() {
+  return String(st.on) + ',' + st.mode + ',' + st.bri + ',' + st.hue + ',' +
+         st.sat + ',' + st.speed + ',' + st.sens + ',' + st.autoCycle + ',' + MODE_COUNT;
+}
+
+void applyLocal(char c, long v) {
+  uint8_t b = (uint8_t)constrain(v, 0, 255);
+  switch (c) {
+    case 'o': st.on = b ? 1 : 0; break;
+    case 't': st.on = !st.on; break;
+    case 'm': st.mode = b % MODE_COUNT; break;
+    case 'n': st.mode = (st.mode + 1) % MODE_COUNT; break;
+    case 'p': st.mode = (st.mode + MODE_COUNT - 1) % MODE_COUNT; break;
+    case 'b': st.bri = b; break;
+    case 'h': st.hue = b; break;
+    case 'c': st.sat = b; break;
+    case 's': st.speed = b; break;
+    case 'g': st.sens = b; break;
+    case 'a': st.autoCycle = b ? 1 : 0; break;
+  }
+  stDirty = true;
+  stChangedMs = millis();
+}
+
+#if ESP_ONE_WAY
+// Fila de envio com repetição
+struct OutMsg { char cmd; String line; uint8_t left; };
+#define OUT_SLOTS 8
+OutMsg outq[OUT_SLOTS];
+uint8_t outNext = 0;
+uint8_t seq = 0;
+uint32_t lastSendMs = 0;
+
+void pushOut(char cmd, const String& line, uint8_t repeats, bool replaceSame) {
+  int slot = -1;
+  for (int i = 0; i < OUT_SLOTS; i++) {
+    if (replaceSame && outq[i].left && outq[i].cmd == cmd) { slot = i; break; }
+  }
+  if (slot < 0) for (int i = 0; i < OUT_SLOTS; i++) if (!outq[i].left) { slot = i; break; }
+  if (slot < 0) slot = outNext;                       // fila cheia: sobrescreve
+  outq[slot].cmd = cmd;
+  outq[slot].line = line;
+  outq[slot].left = repeats;
+}
+
+void queueFramed(char c, long v) {
+  seq = (seq + 1) % 100;
+  String body = String(seq < 10 ? "0" : "") + String(seq) + c + String(v);
+  uint8_t x = 0;
+  for (unsigned i = 0; i < body.length(); i++) x ^= (uint8_t)body[i];
+  char hx[3];
+  snprintf(hx, sizeof(hx), "%02X", x);
+  // 'n', 'p' e 't' não substituem: cada clique conta
+  bool replace = !(c == 'n' || c == 'p' || c == 't');
+  pushOut(c, "@" + body + "*" + hx, ONE_WAY_REPEATS, replace);
+}
+
+void serviceOut() {
+  if (millis() - lastSendMs < ONE_WAY_GAP_MS) return;
+  for (int k = 0; k < OUT_SLOTS; k++) {
+    uint8_t i = (outNext + k) % OUT_SLOTS;
+    if (outq[i].left) {
+      Serial.print(outq[i].line);
+      Serial.print('\n');
+      outq[i].left--;
+      outNext = (i + 1) % OUT_SLOTS;
+      lastSendMs = millis();
+      return;
+    }
+  }
+}
+#endif
+
 void queueCmd(char c, long v) {
+  applyLocal(c, v);
+#if ESP_ONE_WAY
+  queueFramed(c, v);
+  lastStatus = stateCsv();
+  return;
+#endif
   // Substitui um comando igual ainda não enviado (ex.: slider arrastado)
   String key = String('\n') + c;
   String all = String('\n') + pending;
@@ -87,6 +188,11 @@ void queueCmd(char c, long v) {
 }
 
 void queueRaw(const String& line) {
+#if ESP_ONE_WAY
+  if (line == "?") return;                 // sem fio de volta: não há resposta
+  pushOut('#', line, 3, false);
+  return;
+#endif
   if (pending.length() + line.length() < 60) {
     pending += line;
     pending += '\n';
@@ -152,7 +258,7 @@ input[type=text],input[type=password]{width:100%;padding:10px;border-radius:8px;
 <div class="row"><label>Velocidade</label><input type="range" id="s" min="0" max="255"><span id="sv"></span></div></section>
 <section><h2>Padrões</h2><div class="grid" id="modes"></div>
 <div class="row"><label>Auto</label><button id="auto" style="flex:1">Trocar sozinho na batida</button></div></section>
-<section><h2>Microfone</h2><div class="meter"><div id="lv"></div></div>
+<section><h2>Microfone</h2><div class="meter" id="mt"><div id="lv"></div></div><p class="tag" id="ow" hidden>Nível do microfone e mudanças feitas pelo botão não aparecem aqui (ESP ligado só por um fio).</p>
 <div class="row"><label>Sensibilidade</label><input type="range" id="g" min="0" max="255"><span id="gv"></span></div></section>
 <section><details><summary>Wi-Fi</summary><p class="tag" id="net"></p>
 <form method="POST" action="/wifi"><input type="text" name="ssid" placeholder="Nome da rede">
@@ -167,7 +273,7 @@ $('net').textContent=j.ap?'Sem Wi-Fi configurado: conectado direto no Light-Tubo
 const p=$('pwr');p.classList.toggle('on',!!st.on);p.textContent=st.on?'Ligado':'Desligado';
 [...$('modes').children].forEach((b,i)=>b.classList.toggle('on',i==st.mode));$('auto').classList.toggle('on',!!st.auto);
 [['b','bri'],['hue','hue'],['c','sat'],['s','speed'],['g','sens']].forEach(([id,k])=>{if(!busy[id])$(id).value=st[k];$((id=='hue'?'h':id)+'v').textContent=st[k]})}
-function poll(){fetch('/api/state').then(r=>r.json()).then(j=>{show(j);$('lv').style.width=(j.level/2.55)+'%'}).catch(()=>{$('st').textContent='sem conexão'})}
+function poll(){fetch('/api/state').then(r=>r.json()).then(j=>{show(j);$('lv').style.width=(j.level/2.55)+'%';$('mt').hidden=!!j.oneway;$('ow').hidden=!j.oneway}).catch(()=>{$('st').textContent='sem conexão'})}
 $('pwr').onclick=()=>send({o:st&&st.on?0:1});$('auto').onclick=()=>send({a:st&&st.auto?0:1});
 [['b','b'],['hue','h'],['c','c'],['s','s'],['g','g']].forEach(([id,k])=>{const el=$(id);let t=0;
 el.addEventListener('pointerdown',()=>busy[id]=1);el.addEventListener('pointerup',()=>setTimeout(()=>busy[id]=0,600));
@@ -197,6 +303,7 @@ String stateJson() {
   ssid.replace("\"", "\\\"");
   j += ",\"ssid\":\"" + ssid + "\"";
   j += ",\"level\":" + String(micLevel);
+  j += ",\"oneway\":"; j += ESP_ONE_WAY ? "true" : "false";
   if (idx >= 8) {
     j += ",\"state\":{";
     j += "\"on\":" + String(f[0]);
@@ -293,7 +400,11 @@ void setup() {
 
   String ip = apMode ? WiFi.softAPIP().toString() : WiFi.localIP().toString();
   queueRaw("#IP " + ip);                 // aparece no Serial Monitor do Pro Micro
-  queueRaw("?");                         // pede o estado atual
+  queueRaw("?");                         // pede o estado atual (só com dois fios)
+#if ESP_ONE_WAY
+  seq = ESP.random() % 100;                  // não repetir o último seq visto pelo Pro Micro
+  lastStatus = stateCsv();
+#endif
 }
 
 uint32_t lastAskMs = 0;
@@ -303,8 +414,19 @@ void loop() {
   server.handleClient();
   MDNS.update();
 
+#if ESP_ONE_WAY
+  serviceOut();
+#endif
+
+  // Guarda o estado local na flash 3 s depois da última mudança
+  if (stDirty && millis() - stChangedMs > 3000) {
+    stDirty = false;
+    EEPROM.put(STATE_ADDR, st);
+    EEPROM.commit();
+  }
+
   // Ainda sem estado (Pro Micro ligou depois)? Pergunta de novo.
-  if (lastStatus.length() == 0 && millis() - lastAskMs > 2000) {
+  if (!ESP_ONE_WAY && lastStatus.length() == 0 && millis() - lastAskMs > 2000) {
     lastAskMs = millis();
     queueRaw("?");
   }

@@ -5,6 +5,7 @@
  * pela saída XLR (1=GND, 2=+5V, 3=DATA).
  *
  *  - ESP-01 na Serial1 (página web)       → docs/24-CABECA-TUBO.md
+ *    Por padrão só o fio TX do ESP → RX (D0) do Pro Micro (ESP_ONE_WAY 1).
  *  - Microfone analógico (MAX4466) no A0  → nível + detecção de batida
  *  - Botão tátil no pino 7                → clique = próximo padrão
  *                                           segurar = liga / desliga
@@ -47,7 +48,19 @@
   #define MAX_MILLIAMPS 350      // sobra p/ Pro Micro + ESP-01 no USB
 #endif
 
-#define FRAME_MS        10       // ~100 fps alvo
+// 1 = só o fio TX do ESP → RX do Pro Micro (sem fio no RX do ESP, sem divisor).
+//     O ESP repete cada comando várias vezes e o Pro Micro usa 50 fps para
+//     deixar mais tempo livre entre os show() (ver docs/24-CABECA-TUBO.md).
+// 0 = dois fios (com divisor no RX do ESP): controle de fluxo com '>' e a
+//     página mostra o estado real e o nível do microfone.
+// Tem que ser igual ao ESP_ONE_WAY do firmware do ESP-01.
+#define ESP_ONE_WAY     1
+
+#if ESP_ONE_WAY
+  #define FRAME_MS      20       // 50 fps: ~14 ms livres por quadro p/ a UART
+#else
+  #define FRAME_MS      10       // ~100 fps alvo
+#endif
 #define ESP_POLL_MS     40       // frequência com que o ESP pode falar
 #define ESP_WINDOW_US   4000     // janela de recepção após cada '>'
 #define SAVE_DELAY_MS   3000     // grava EEPROM 3 s após a última mudança
@@ -339,7 +352,9 @@ void sendStatus(Print &out) {
 }
 
 void broadcastStatus() {
+#if !ESP_ONE_WAY
   sendStatus(Serial1);
+#endif
   if (Serial) sendStatus(Serial);
   lastStatusMs = millis();
 }
@@ -351,8 +366,28 @@ void setMode(uint8_t m) {
   for (uint8_t c = 0; c < MAX_COMETS; c++) comets[c].alive = false;
 }
 
+// Linha com moldura do ESP no modo de um fio só: "@<seq 2 dígitos><comando>*<hh>"
+// hh = XOR (hex) dos caracteres entre '@' e '*'. Repetições com o mesmo seq
+// são ignoradas, para 'n' (próximo) não pular vários padrões.
+int8_t lastFramedSeq = -1;
+void handleCommand(char *line);
+void handleFramed(char *line) {
+  char *star = strchr(line, '*');
+  if (!star || star - line < 4) return;
+  uint8_t x = 0;
+  for (char *c = line + 1; c < star; c++) x ^= (uint8_t)*c;
+  if ((uint8_t)strtol(star + 1, NULL, 16) != x) return;    // linha corrompida
+  if (!isdigit(line[1]) || !isdigit(line[2])) return;
+  int8_t seq = (line[1] - '0') * 10 + (line[2] - '0');
+  if (seq == lastFramedSeq) return;                         // repetição
+  lastFramedSeq = seq;
+  *star = '\0';
+  handleCommand(line + 3);
+}
+
 void handleCommand(char *line) {
   char cmd = line[0];
+  if (cmd == '@') { handleFramed(line); return; }
   if (cmd == '\0') return;
   if (cmd == '#') {                   // mensagem informativa do ESP (ex.: IP)
     if (Serial) Serial.println(line);
@@ -381,10 +416,11 @@ void handleCommand(char *line) {
 }
 
 struct LineReader {
-  char buf[24];
+  char buf[32];
   uint8_t len = 0;
   void feed(char ch) {
     if (ch == '\r') return;
+    if (ch == '@') len = 0;            // início de moldura: descarta lixo anterior
     if (ch == '\n') {
       buf[len] = '\0';
       handleCommand(buf);
@@ -515,17 +551,21 @@ void loop() {
     FastLED.setBrightness(cfg.on ? cfg.bri : 0);
     FastLED.show();
 
+#if !ESP_ONE_WAY
     if (now - lastPollMs >= ESP_POLL_MS) {
       lastPollMs = now;
       pollEsp();
     }
+#endif
   }
 
+#if !ESP_ONE_WAY
   if (now - lastLevelMs >= 100) {       // nível do microfone p/ a página
     lastLevelMs = now;
     Serial1.print('L');
     Serial1.println(level);
   }
+#endif
   if (now - lastStatusMs >= 2000) broadcastStatus();
 
   saveIfNeeded();
