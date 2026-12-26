@@ -150,11 +150,24 @@ module iec_recorte(esp = 3) {
     }
 }
 
-// ---------------- Módulo AMS1117-3.3 ----------------
-ams_l = 22; ams_w = 11; ams_pcb = 1.6;   // MEDIR (varia por fabricante)
-module ams1117() {
-    color("blue") cube([ams_l, ams_w, ams_pcb]);
-    color("black") translate([7, 2, ams_pcb]) cube([6.5, 7, 1.8]);
+// ---------------- Adaptador ESP-01 5 V (regulador + conversor de nível) ----------------
+// Placa pronta com soquete 2x4 em cima e barra de 4 pinos (VCC/GND/TX/RX) numa borda curta.
+// Medidas aproximadas (MEDIR a peça real): ~26 × 20 mm; altura total com o ESP-01S ~20 mm.
+adp_l = 26; adp_w = 20; adp_pcb = 1.6;
+adp_total_h = 20;                       // da face de baixo da placa até o topo do ESP-01S
+adp_sock_l = 2*2.54 + 0.5; adp_sock_w = 4*2.54 + 0.5; adp_sock_h = 8.5;
+module adaptador_esp01(com_esp = true) {
+    color("darkblue") cube([adp_l, adp_w, adp_pcb]);
+    // soquete 2x4 perto da borda de x = adp_l (oposta à barra de pinos)
+    color("black") translate([adp_l - 3 - adp_sock_l, (adp_w - adp_sock_w)/2, adp_pcb]) cube([adp_sock_l, adp_sock_w, adp_sock_h]);
+    // regulador
+    color("dimgray") translate([4, 3, adp_pcb]) cube([6.5, 7, 1.8]);
+    // barra de 4 pinos na borda x = 0, deitada para fora
+    for (i = [0:3]) color("gold") translate([-6, (adp_w - 3*2.54)/2 + i*2.54 - 0.32, adp_pcb + 1]) cube([7, 0.64, 0.64]);
+    color("black") translate([-2.5, (adp_w - 4*2.54)/2, adp_pcb]) cube([2.5, 4*2.54, 2.5]);
+    // ESP-01S em pé no soquete (ocupa até adp_total_h), antena para cima
+    if (com_esp) translate([adp_l - 3 - adp_sock_l/2 + 0.5, (adp_w - 14.3)/2, adp_total_h - 24.8]) rotate([0, -90, 0])
+        translate([0, 0, 0]) color("black") cube([24.8, 14.3, 1.0]);
 }
 
 // ---------------- Vitrine (prévia de todas as peças) ----------------
@@ -164,7 +177,7 @@ module vitrine() {
     translate([80, 0, 0])     max4466();
     translate([115, 7, 7])    btn_tsf007();
     translate([150, 10, 0])   rotate([180, 0, 0]) xlr_macho_painel();
-    translate([185, 0, 0])    ams1117();
+    translate([190, 0, 0])    adaptador_esp01();
     translate([0, 35, 0])     smps_5v10a();
     translate([150, 70, 0])   rotate([180, 0, 0]) iec_c14_fusivel();
 }

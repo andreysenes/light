@@ -1,10 +1,10 @@
 # Cabeça do tubo — pinagem física e medidas para o case 3D
 
-O case pronto está em [26-CASE-CABECA-TUBO.md](26-CASE-CABECA-TUBO.md). Ele é **todo sem parafuso** (encaixes, travas e pinos impressos), com microfone e botão **na tampa**. As sugestões "Para o case" abaixo são as ideias iniciais; o doc 26 manda.
+O case pronto está em [26-CASE-CABECA-TUBO.md](26-CASE-CABECA-TUBO.md). Ele é **todo sem parafuso** (encaixes, travas e pinos impressos), em **dois andares** (fonte embaixo, componentes numa prateleira em cima), com microfone e botão **na tampa**. As sugestões "Para o case" abaixo são as ideias iniciais; o doc 26 manda.
 
 Referência para desenhar o case da [cabeça do tubo](24-CABECA-TUBO.md): **onde fica cada pino em cada placa**, que fio sai de onde, e **as medidas** de cada peça. As ligações elétricas (o que liga em quê) continuam no doc 24; aqui está o lado mecânico.
 
-Modelos 3D simplificados de todas as peças: [`hardware/cabeca-tubo/componentes.scad`](../hardware/cabeca-tubo/componentes.scad) (`use <componentes.scad>` no arquivo do case — `use`, não `include`, para não desenhar a vitrine junto — e chame `pro_micro()`, `esp01()`, `max4466()`, `btn_tsf007()`, `xlr_macho_painel()`, `xlr_recorte()`, `ams1117()`, `smps_5v10a()`, `smps_berco()`, `iec_c14_fusivel()`, `iec_recorte()`).
+Modelos 3D simplificados de todas as peças: [`hardware/cabeca-tubo/componentes.scad`](../hardware/cabeca-tubo/componentes.scad) (`use <componentes.scad>` no arquivo do case — `use`, não `include`, para não desenhar a vitrine junto — e chame `pro_micro()`, `esp01()`, `max4466()`, `btn_tsf007()`, `xlr_macho_painel()`, `xlr_recorte()`, `adaptador_esp01()`, `smps_5v10a()`, `smps_berco()`, `iec_c14_fusivel()`, `iec_recorte()`).
 
 ![Peças](../hardware/cabeca-tubo/vitrine.png)
 
@@ -21,7 +21,7 @@ Modelos 3D simplificados de todas as peças: [`hardware/cabeca-tubo/componentes.
 | **MAX4466** (GY roxo) | ≈ 20 × 13,5 × 1,6 · cápsula Ø 9,7 × 6,7 | 2 furos Ø ≈ 2,1 (M2), ≈ 9 mm entre centros | Cápsula encostada num furo/grade no painel |
 | **Botão TS-F007** | corpo ≈ 7 × 7 · altura total ≈ 6,6 · domo Ø ≈ 3,5 | 4 pernas dobradas → solda fio; prender por trás | Furo no painel **Ø 4,0** para o domo passar |
 | **XLR macho painel** | flange ≈ 34 × 20 × **2,3 ✓** · corpo **Ø 18,0 ✓** · flange + corpo **20,3 ✓** | 2 parafusos M3, ≈ 27 mm entre centros | Furo **Ø 19,0** + 2× Ø 3,2 · reservar **~35 mm** atrás do painel (corpo + solda + curva do cabo) |
-| **AMS1117-3.3** (módulo) | ≈ 22 × 11 × 1,6 (varia) | Fios / fita dupla-face | Não fotografado: medir |
+| **Adaptador ESP-01 5 V** (com ESP-01S) | ≈ 26 × 20 × 1,6 (placa) · ≈ 20 de altura com o ESP-01S | Berço com travas na prateleira do andar de cima | Não fotografado: **medir** · barra de 4 pinos numa borda curta |
 | **Fonte SMPS 5 V 10 A 50 W** | **110,8 ✓** (total, com borneira) × **80,0 ✓** × **35 ✓** · tampa ≈ 94 de comprimento | **Encaixe na base do case** (sem parafuso) | Peça maior, define o tamanho do case · ventilação + acesso à borneira |
 | **Entrada AC IEC C14 com fusível** | corpo que entra no painel **30,5 × 26,7 ✓** (26,7 no eixo das orelhas) · flange ≈ 49 com orelhas × **5,3 ✓** · profundidade total **21,6 ✓** | 2 parafusos M3, ≈ 40 mm entre centros | Recorte **31,1 × 27,3** · fusível **2 A** na gaveta |
 
@@ -179,9 +179,9 @@ Medidas do paquímetro: o corpo que entra no painel mede **30,5 × 26,7 mm** (26
 
 Para o case: recorte retangular **31,1 × 27,3 mm** (corpo + 0,6 mm de folga, o 27,3 no sentido das orelhas) + 2 furos Ø 3,2 a ≈ 40 mm para os pinos de trava, com a gaveta do fusível para **cima** (ou de lado, para dar para tirar). Use `iec_recorte()`. Painel de **3 mm** no lado da rede. O corpo + terminais precisam de **≈ 35 mm** livres atrás do painel (termorretrátil em todos).
 
-## AMS1117-3.3 (falta medida)
+## Adaptador ESP-01 5 V (falta medida)
 
-Não fotografado. No `.scad` está com ~22 × 11 mm. Pequeno; pode ficar colado com dupla-face perto do ESP-01.
+Não fotografado. No `.scad` está com ~26 × 20 mm de placa e ~20 mm de altura total com o ESP-01S encaixado (variáveis `adp_l`, `adp_w`, `adp_total_h`). No case ele fica num berço com travas na prateleira do andar de cima, com as bordas curtas livres para a barra de pinos.
 
 ---
 
@@ -201,7 +201,7 @@ Não fotografado. No `.scad` está com ~22 × 11 mm. Pequeno; pode ficar colado 
    │ │   FONTE SMPS 5V 10A   │  └──────────────┘  │
    │ │   (111 × 80 × 35)     │  ESP-01 (antena →  │
    │ │                       │       parede)      │
-   │ │  borneira ►           │  AMS1117  1000 µF  │
+   │ │  borneira ►           │  adaptador ESP-01  │
    │ └───────────────────────┘  mic ─┐            │
    │                    XLR ──┐      │   botão    │
    └──────────────────────────┴──────┴────────────┘
@@ -217,6 +217,7 @@ Falta:
 1. **XLR:** distância entre os centros dos 2 furos dos parafusos (≈ 27 pela foto).
 2. **Entrada IEC:** distância entre os 2 furos (≈ 40).
 3. **Botão:** altura total, da base até o topo do domo.
-4. **MAX4466:** distância entre os 2 furos. **AMS1117:** C × L.
+4. **MAX4466:** distância entre os 2 furos.
+5. **Adaptador ESP-01 5 V:** C × L da placa e altura total com o ESP-01S encaixado.
 
 Com esses números é só trocar as variáveis no topo de cada módulo em `componentes.scad`.
