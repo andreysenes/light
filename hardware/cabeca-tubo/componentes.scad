@@ -139,7 +139,7 @@ iec_hole_dist = 40; iec_hole_d = 3.2;
 module iec_c14_fusivel() {
     color("dimgray") difference() {
         translate([-iec_fl_l/2, -iec_fl_w/2, -iec_fl_t]) cube([iec_fl_l, iec_fl_w, iec_fl_t]);
-        for (s = [-1, 1]) translate([s*iec_hole_dist/2, 0, -5]) cylinder(d = iec_hole_d, h = 10);
+        for (s = [-1, 1]) translate([s*iec_hole_dist/2, 0, -iec_fl_t - 1]) cylinder(d = iec_hole_d, h = iec_fl_t + 2);
     }
     color("dimgray") translate([-iec_body_l/2, -iec_body_w/2, -iec_fl_t - iec_body_h]) cube([iec_body_l, iec_body_w, iec_body_h]);
 }

@@ -449,6 +449,13 @@ module pinos() {
     translate([0, 38, 0]) lingueta_botao();   // reserva
 }
 
+// pinos e lingueta na posição montada (coordenadas do mundo, só para a prévia)
+module pinos_montados() {
+    for (sz = [-1, 1]) translate([ext_l + xlr_flange_t + pin_head_t, wall + xlr_y, floor_t + xlr_z + sz*xlr_pin_dist/2]) mirror([1, 0, 0]) pino(xlr_flange_t + wall + 0.2);
+    for (sy = [-1, 1]) translate([ext_l + iec_ear_t + pin_head_t, wall + iec_y + sy*iec_pin_dist/2, floor_t + iec_z]) mirror([1, 0, 0]) pino(iec_ear_t + wall + 0.2);
+    translate([wall + btn_x - 9, wall + btn_y - strip_w/2, floor_t + in_h + btn_body_bot - (strip_t + 0.05)]) lingueta_botao();
+}
+
 // ================= montagem (prévia) =================
 MOSTRAR_CAIXA = true;
 MOSTRAR_PRATELEIRA = true;
@@ -473,6 +480,7 @@ module montagem() {
             translate([btn_x, btn_y, btn_body_bot + 6.6]) btn_tsf007();   // 6,6 = base até o topo do domo
         }
     }
+    color("orange") pinos_montados();
     if (MOSTRAR_TAMPA) color("gainsboro", 0.4) translate([0, 0, floor_t + in_h]) tampa();
 }
 
