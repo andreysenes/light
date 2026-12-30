@@ -1,5 +1,7 @@
 # Cabeça do tubo — Pro Micro
 
+> **Não usado desde dez/2026:** a cabeça do tubo passou para uma placa só. Veja [firmware/cabeca-tubo-esp32/](../cabeca-tubo-esp32/).
+
 Controla sozinho o tubo WS2812B de 4 m (200 LEDs) pela saída XLR. Recebe comandos do ESP-01 (página web), do botão e do USB; lê o microfone para VU e batida.
 
 Guia completo (ligações, alimentação, protocolo): [docs/24-CABECA-TUBO.md](../../docs/24-CABECA-TUBO.md)
@@ -8,8 +10,8 @@ Guia completo (ligações, alimentação, protocolo): [docs/24-CABECA-TUBO.md](.
 |------|-------|
 | Placa na IDE | Arduino Leonardo / SparkFun Pro Micro 5V 16MHz |
 | Biblioteca | FastLED |
-| DATA do tubo | D5 → 470 Ω → XLR pino 3 |
-| ESP-01 | Serial1 (D0/D1) a 115200 |
+| DATA do tubo | D5 → XLR pino 3 |
+| ESP-01 | Só o TX do ESP → RX (D0), 115200 (`ESP_ONE_WAY 1`) |
 | Microfone | A0 |
 | Botão | D7 → GND |
 

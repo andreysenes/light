@@ -1,5 +1,7 @@
 # Cabeça do tubo — pinagem física e medidas para o case 3D
 
+> **Dez/2026:** a eletrônica passou para uma placa só, o **Waveshare ESP32-S3-Zero** (23,5 × 18 mm, USB-C), mais um **SN74AHCT125N** (DIP-14, ~19 × 6,4 mm). Saem o Pro Micro, o ESP-01S e o S09. A ligação elétrica atual está em [24-CABECA-TUBO.md](24-CABECA-TUBO.md#pinagem). As seções abaixo sobre Pro Micro, ESP-01S e S09 são da versão anterior.
+
 O case pronto está em [26-CASE-CABECA-TUBO.md](26-CASE-CABECA-TUBO.md). Ele é **todo sem parafuso** (encaixes, travas e pinos impressos), com microfone e botão **na tampa**. As sugestões "Para o case" abaixo são as ideias iniciais; o doc 26 manda.
 
 Referência para desenhar o case da [cabeça do tubo](24-CABECA-TUBO.md): **onde fica cada pino em cada placa**, que fio sai de onde, e **as medidas** de cada peça. As ligações elétricas (o que liga em quê) continuam no doc 24; aqui está o lado mecânico.
@@ -47,10 +49,10 @@ Vista de cima (componentes para cima), **USB à direita**:
 | Pino | Fileira / posição (da esquerda, USB à direita) | Liga em | Sugestão de cor |
 |------|-----------------------------------------------|---------|-----------------|
 | **D7** | cima, 3º | Botão | branco |
-| **D5** | cima, 5º | 470 Ω → XLR pino 3 (DATA) | verde |
+| **D5** | cima, 5º | XLR pino 3 (DATA), fio direto | verde |
 | **GND** | cima, 9º (ou 10º) | GND comum | preto |
 | **RX1 (D0)** | cima, 11º | TX do ESP-01 | amarelo |
-| **TX0 (D1)** | cima, 12º (junto do USB) | divisor 1 k/2 k → RX do ESP-01 | laranja |
+| **TX0 (D1)** | cima, 12º (junto do USB) | **não ligar** (ESP só por um fio) | laranja |
 | **A0** | baixo, 5º | OUT do MAX4466 | azul |
 | **VCC** | baixo, 9º | +5 V da fonte | vermelho |
 
@@ -72,14 +74,13 @@ Vista de cima (lado do chip), **antena para a direita**, pinos à esquerda:
 
 | Pino | Liga em |
 |------|---------|
-| VCC | 3,3 V (AMS1117) |
-| EN / CH_PD | 3,3 V |
-| RST | 3,3 V via 10 kΩ |
-| GPIO0 | 3,3 V via 10 kΩ |
-| GPIO2 | 3,3 V via 10 kΩ |
+| VCC | Vout+ do S09 (3,3 V) |
+| EN / CH_PD | Vout+ do S09 (3,3 V) |
 | TX | Pro Micro RX1 |
-| RX | divisor (1 kΩ do TX0 / 2 kΩ ao GND) |
+| RX | não ligar |
 | GND | GND |
+
+S09 (buck-boost, ponte no 3,3 V): VIN no 5 V, GND, Vout+ no VCC e no CH_PD do ESP, com **220 µF 16 V** entre Vout+ e GND. Detalhes em [24-CABECA-TUBO.md](24-CABECA-TUBO.md#esp-01s--s09-33-v).
 
 > A placa não tem serigrafia dos pinos. VCC e GND ficam em **cantos opostos**. Antes de ligar, confira com multímetro (continuidade): o **GND** do ESP-01 tem continuidade com o GND do seu adaptador USB de gravação.
 
@@ -102,7 +103,7 @@ Vista de frente (lado da cápsula), cápsula à esquerda, pinos à direita:
 
 | Pino | Liga em |
 |------|---------|
-| VCC | 3,3 V |
+| VCC | 5 V |
 | GND | GND |
 | OUT | A0 do Pro Micro |
 
