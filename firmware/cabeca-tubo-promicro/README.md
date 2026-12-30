@@ -1,5 +1,7 @@
 # Cabeça do tubo — Pro Micro
 
+> **Não usado desde dez/2026:** a cabeça do tubo passou para uma placa só. Veja [firmware/cabeca-tubo-esp32/](../cabeca-tubo-esp32/).
+
 Controla sozinho o tubo WS2812B de 4 m (200 LEDs) pela saída XLR. Recebe comandos do ESP-01 (página web), do botão e do USB; lê o microfone para VU e batida.
 
 Guia completo (ligações, alimentação, protocolo): [docs/24-CABECA-TUBO.md](../../docs/24-CABECA-TUBO.md)

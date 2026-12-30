@@ -1,5 +1,7 @@
 # Cabeça do tubo — pinagem física e medidas para o case 3D
 
+> **Dez/2026:** a eletrônica passou para uma placa só, o **Waveshare ESP32-S3-Zero** (23,5 × 18 mm, USB-C), mais um **SN74AHCT125N** (DIP-14, ~19 × 6,4 mm). Saem o Pro Micro, o ESP-01S e o S09. A ligação elétrica atual está em [24-CABECA-TUBO.md](24-CABECA-TUBO.md#pinagem). As seções abaixo sobre Pro Micro, ESP-01S e S09 são da versão anterior.
+
 O case pronto está em [26-CASE-CABECA-TUBO.md](26-CASE-CABECA-TUBO.md). Ele é **todo sem parafuso** (encaixes, travas e pinos impressos), com microfone e botão **na tampa**. As sugestões "Para o case" abaixo são as ideias iniciais; o doc 26 manda.
 
 Referência para desenhar o case da [cabeça do tubo](24-CABECA-TUBO.md): **onde fica cada pino em cada placa**, que fio sai de onde, e **as medidas** de cada peça. As ligações elétricas (o que liga em quê) continuam no doc 24; aqui está o lado mecânico.

@@ -1,5 +1,7 @@
 # Cabeça do tubo — ESP-01
 
+> **Não usado desde dez/2026:** a cabeça do tubo passou para uma placa só. Veja [firmware/cabeca-tubo-esp32/](../cabeca-tubo-esp32/).
+
 Wi-Fi + página web que controla o tubo. Repassa os comandos ao Pro Micro pela UART (protocolo em [docs/24-CABECA-TUBO.md](../../docs/24-CABECA-TUBO.md#protocolo-pro-micro--esp-01)).
 
 | Item | Valor |
